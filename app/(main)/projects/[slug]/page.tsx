@@ -20,9 +20,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
+  const title = `${project.title} — Zeynep Dündar`;
+  const description = project.details?.headline ?? project.summary[0];
+  // Link previews (LinkedIn, WhatsApp, Slack) show this image; without it they had none.
+  const images = project.ogImage
+    ? [{ url: project.ogImage, width: 1200, height: 627, alt: project.title }]
+    : undefined;
   return {
-    title: `${project.title} — Zeynep Dündar`,
-    description: project.details?.headline ?? project.summary[0],
+    title,
+    description,
+    openGraph: { title, description, images },
+    twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
   };
 }
 

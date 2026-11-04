@@ -5,6 +5,8 @@ import Providers from "@/components/Providers";
 
 
 export const metadata = {
+  // Resolves relative Open Graph image paths (e.g. a project's ogImage) to full URLs.
+  metadataBase: new URL("https://www.zeynepdundar.me"),
   title: "Zeynep Dündar",
   description: "Software developer portfolio",
   icons: {

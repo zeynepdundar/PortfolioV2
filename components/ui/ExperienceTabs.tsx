@@ -29,7 +29,7 @@ export function ExperienceTabs({ experiences }: Props) {
       <div
         role="tablist"
         aria-label="Work experience"
-        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-foreground/10 pb-2 md:flex-col md:self-start md:border-b-0 md:border-r md:pb-0 md:pr-6"
+        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-foreground/10 pb-2 md:flex-col md:self-start md:border-b-0 md:pb-0"
       >
         {experiences.map((exp, index) => {
           const isActive = index === activeIndex;
@@ -103,10 +103,8 @@ export function ExperienceTabs({ experiences }: Props) {
           </div>
         </div>
 
-        <div className="my-6 border-t border-foreground/10" />
-
         {/* Highlights */}
-        <ul className="max-w-2xl space-y-4 text-body-lg text-foreground/75">
+        <ul className="mt-8 max-w-2xl space-y-4 text-body-lg text-foreground/75">
           {getHighlights(active).map((item) => (
             <li key={item} className="flex gap-4">
               <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent" />

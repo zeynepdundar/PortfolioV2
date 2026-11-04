@@ -45,7 +45,7 @@ export default function About() {
               </p>
             </div>
 
-            <aside className="lg:self-start lg:border-l lg:border-foreground/10 lg:pl-10">
+            <aside className="lg:self-start">
               <h3 className="text-meta">Core Technologies</h3>
               <ul className="mt-6 grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 gap-y-3 text-body text-foreground/80">
                 {coreTechnologies.map((tech) => (
@@ -53,7 +53,7 @@ export default function About() {
                 ))}
               </ul>
 
-              <div className="mt-8 border-t border-foreground/10 pt-6">
+              <div className="mt-8">
                 <a
                   href="/docs/cv.pdf"
                   target="_blank"

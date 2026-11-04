@@ -80,6 +80,8 @@ export type Project = {
   /** Two short capability lines with icons, shown on the home card. */
   features?: ProjectFeature[];
   screens?: { src: string; caption: string }[];
+  /** Link preview image for the project's details page (Open Graph / Twitter), 1200×627. */
+  ogImage?: string;
   demoVideo?: string;
   statusNote?: string;
   links: ProjectLink[];
@@ -151,10 +153,12 @@ export const projects: Project[] = [
     category: "Product & Systems",
     role: "Co-Founder & Lead Engineer",
     layout: "overlap",
+    // The cover is 16:9; the default 16:10 frame cropped its sides and cut the right phone.
+    mediaAspect: "16 / 9",
     media: [
-      { type: "image", src: "/images/book-swap.png", alt: "Book swap home" },
+      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
       { type: "video", src: "/videos/book-swap.mp4", alt: "Book swap demo" },
-      { type: "image", src: "/images/book-swap.png", alt: "Book swap detail" },
+      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
     ],
     summary: [
       "A peer-to-peer book exchange app, live on the App Store and Google Play.",
@@ -168,13 +172,17 @@ export const projects: Project[] = [
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase", "PostgreSQL", "Next.js"],
     tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase"],
     demoVideo: "/videos/book-swap.mp4",
+    ogImage: "/images/bookswap/og.png",
     screens: [
       { src: "/images/bookswap/onboarding.png", caption: "Onboarding — build your infinite library" },
-      { src: "/images/bookswap/home.png", caption: "Home — recently added & most popular" },
+      { src: "/images/bookswap/home.png", caption: "Home — books near you & most wanted" },
+      { src: "/images/bookswap/book-detail.png", caption: "Book detail — people nearby you can swap with" },
+      { src: "/images/bookswap/owner-profile.png", caption: "Owner profile — library, wishlist & swaps" },
       { src: "/images/bookswap/discover.png", caption: "Discover — search 28M+ titles" },
       { src: "/images/bookswap/scanner.png", caption: "Barcode scan — add a book by ISBN" },
       { src: "/images/bookswap/add-book.png", caption: "Add to your library or wishlist" },
       { src: "/images/bookswap/swap-proposal.png", caption: "Swap proposal — offer a trade" },
+      { src: "/images/bookswap/offer-sent.png", caption: "Offer sent — a chat opens once it's accepted" },
       { src: "/images/bookswap/swaps-received.png", caption: "Incoming swaps — accept or decline" },
       { src: "/images/bookswap/chat.png", caption: "Chat tied to each swap" },
       { src: "/images/bookswap/profile.png", caption: "Profile — library, wishlist & settings" },
