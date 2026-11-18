@@ -7,8 +7,8 @@ import { Button } from "../../ui/Button";
 
 const handwriting = Caveat({ subsets: ["latin"], weight: ["400"] });
 
-/** Concave four-point sparkle, drawn as an outline. */
-const SPARKLE_PATH = "M16 1 Q17.5 14.5 31 16 Q17.5 17.5 16 31 Q14.5 17.5 1 16 Q14.5 14.5 16 1Z";
+/** Plump four-point sparkle, drawn as an outline. */
+const SPARKLE_PATH = "M16 3 Q18.6 13.4 29 16 Q18.6 18.6 16 29 Q13.4 18.6 3 16 Q13.4 13.4 16 3Z";
 
 export default function Intro() {
   return (
@@ -121,20 +121,20 @@ export default function Intro() {
               />
             </div>
 
-            {/* ---- Foreground: sparkles + handwritten note ---- */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-foreground">
+            {/* ---- Foreground: two outline sparkles on the diagonal, clear of the photo ---- */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-foreground/70">
               {[
-                "-right-[4%] -top-[15%] h-11 w-11 -rotate-6",
-                "-right-[16%] -top-[3%] h-6 w-6 rotate-12",
+                "-right-[24%] -top-[17%] h-10 w-10 rotate-6",
+                "-left-[24%] -bottom-[13%] h-8 w-8 -rotate-6",
               ].map((position) => (
                 <svg
                   key={position}
                   viewBox="0 0 32 32"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.3"
+                  strokeWidth="1.4"
                   strokeLinejoin="round"
-                  className={`absolute opacity-80 ${position}`}
+                  className={`absolute ${position}`}
                 >
                   <path d={SPARKLE_PATH} />
                 </svg>
@@ -145,7 +145,7 @@ export default function Intro() {
             <p
               className={`${handwriting.className} absolute -bottom-8 right-0 whitespace-nowrap text-lg text-foreground/70 sm:hidden`}
             >
-              Hi, I&apos;m Zeynep ✧
+              Hi, I&apos;m Zeynep
             </p>
 
             {/* Faint hand-drawn arc from the photo up to the "Hi, I'm Zeynep" note (sm+) */}
