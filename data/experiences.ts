@@ -77,7 +77,7 @@ export const experiences: Experience[] = [
   {
     role: "Software Development Specialist (Part-Time)",
     company: "Softtech",
-    period: "Jul 2019 – Nov 2019",
+    period: "Jun 2019 – Nov 2019",
     description:
       "Implemented automated testing frameworks and procedures, increasing test coverage and improving core system reliability across enterprise modules.",
     logo: "/logos/softtech_logo.jpeg",
