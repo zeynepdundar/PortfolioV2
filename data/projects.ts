@@ -344,6 +344,91 @@ export const projects: Project[] = [
     },
   },
   {
+    eyebrow: "INDEPENDENT PRODUCT · IN PROGRESS",
+    slug: "fortunately",
+    title: "Fortunately",
+    category: "Product & Systems",
+    role: "Solo Engineer · Open Source",
+    layout: "single",
+    media: [
+      { type: "image", src: "/images/fortunately/cover.webp", alt: "Fortunately: result page showing 3 of 6 must-haves met, with the CV lines that prove each one" },
+      { type: "video", src: "/videos/fortunately-demo.mp4", alt: "Fortunately: a job posting is analysed, its requirements stream in and are matched to a CV with cited lines" },
+      { type: "image", src: "/images/fortunately/extracting.webp", alt: "Fortunately: requirements streaming in while a posting is analysed" },
+      { type: "image", src: "/images/fortunately/result.webp", alt: "Fortunately: result page with 3 of 6 must-haves met and the CV lines that prove each one" },
+    ],
+    summary: [
+      "An open-source AI job-fit copilot. Paste a job posting and it extracts the requirements, matches each one to your CV with the exact line that proves it, and shows which skills you miss most across postings.",
+      "I'm building it on my own as an MVP: a Next.js app on the Vercel AI SDK that runs with your own Anthropic or OpenAI key, or free on a local model through Ollama, with an eval suite that measures every prompt change.",
+    ],
+    metrics: [
+      { value: "95%", label: "Extraction F1 on 25 eval cases" },
+      { value: "Cited", label: "Every match proven by a CV line" },
+      { value: "MIT", label: "Open source, self-hostable" },
+    ],
+    tech: ["Next.js", "TypeScript", "Vercel AI SDK", "Ollama", "zod", "TanStack Query", "Zustand", "PostgreSQL", "Drizzle", "Vitest", "Playwright"],
+    tags: ["Next.js", "TypeScript", "Vercel AI SDK", "PostgreSQL", "Evals"],
+    ogImage: "/images/fortunately/og.png",
+    links: [
+      { label: "Read the case study", href: "/projects/fortunately", placement: "card" },
+      { label: "Web app", href: "https://fortunately.vercel.app", icon: "website" },
+      { label: "Source code", href: "https://github.com/zeynepdundar/fortunately", icon: "github" },
+    ],
+    details: {
+      headline:
+        "An open-source AI job-fit copilot that matches every requirement in a job posting to your CV, with the line that proves it, and measures its own prompts with evals.",
+      overview: [
+        "Job descriptions mix must-haves, nice-to-haves and noise, and it's hard to see across many postings which gaps actually cost you interviews. Fortunately reads a posting, streams out its requirements as they are extracted, and matches each one to your CV as Met, Partial or Missing.",
+        "Postings are ranked by the must-haves you meet, with one setting for how many missing must-haves you still apply with. The ranking rules are plain code, not a model. Insights show the must-haves you miss most, where the jobs are and how many offer relocation, and everything exports to Excel.",
+        "It's an MVP in progress. It runs with your own API key, which stays in your browser session, or for free on your machine with Ollama. The repo holds only fictional CVs and synthetic postings.",
+      ],
+      highlights: [
+        "Evidence-backed matching: the model only cites CV line numbers and the quotes are printed from the stored CV, so it can't invent a quote",
+        "A cited line that doesn't exist, or never names the required technology, downgrades the verdict automatically",
+        "Requirements stream in with structured output validated by zod",
+        "Self-hostable: Docker Compose with Postgres, or a one-click Vercel deploy",
+      ],
+      scope: [
+        "Product idea, UX and the wink-and-checkmark brand",
+        "Next.js App Router, Vercel AI SDK with Anthropic, OpenAI and Ollama providers",
+        "Prompt design and an eval suite: 25 labelled synthetic postings, run with one command",
+        "Postgres with Drizzle migrations, Vitest unit tests, Playwright end-to-end tests, GitHub Actions",
+      ],
+      deepDive: {
+        title: "Deep dive: measuring the extraction prompt",
+        problem: [
+          "Everything downstream depends on extraction: if a requirement isn't extracted, it can't be matched or counted. So I built an eval first: hand-labelled synthetic postings, scored for precision, recall and F1 against gold requirements.",
+          "The first run found a bug I hadn't noticed: the app never extracted nice-to-have requirements, 0 of 13 across the first five cases.",
+        ],
+        options: [
+          {
+            name: "v6 — tell the model to read to the end",
+            verdict: "List every Nice to have, Bonus or Preferred line as \u201cnice\u201d. F1 rose from 81% to 92% on the first five cases.",
+          },
+          {
+            name: "v7 — temperature 0",
+            verdict: "The same posting now always gives the same list, so a score change means a prompt change. F1 stayed at 92%.",
+          },
+          {
+            name: "v8 — let code find the sections",
+            verdict: "Code detects nice-to-have sections and their line counts and adds one hint sentence to the prompt, so the model no longer has to discover the structure on its own.",
+          },
+        ],
+        decision: [
+          "I kept v8: code handles what code is good at (finding headings), and the model handles what it's good at (reading requirements). Then I grew the eval from 5 to 25 cases across frontend, full-stack, mobile, backend and AI roles, junior to staff, in 18 countries, with varied heading styles and a prose-only posting.",
+          "Every run writes its results to the repo and regenerates the table in the README, so each prompt change ships with its numbers.",
+        ],
+        results: [
+          { value: "95%", label: "Requirement F1 (up from 81%)" },
+          { value: "100%", label: "Precision: nothing invented" },
+          { value: "125 / 125", label: "Must-haves found" },
+          { value: "21 s", label: "Median latency (down from 43 s)" },
+        ],
+        resultsNote:
+          "Measured in November 2026 with qwen3:8b running locally through Ollama, on 25 synthetic postings; the 81% and 43 s baseline is the first prompt version on the first 5 cases. Known gaps: 6 of 21 nice-to-have sections are still skipped whole, and technologies mentioned only in duties aren't extracted yet.",
+      },
+    },
+  },
+  {
     eyebrow: "ACCENTURE · FRONTEND ENGINEER · 2021–2022",
     title: "Mercedes-Benz B2B Connect",
     category: "Product & Systems",
