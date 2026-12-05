@@ -104,7 +104,7 @@ export function ExperienceTabs({ experiences }: Props) {
         </div>
 
         {/* Highlights */}
-        <ul className="mt-8 max-w-2xl space-y-4 text-body-lg text-foreground/75">
+        <ul className="mt-8 max-w-2xl space-y-4 text-body-lg text-foreground/80">
           {getHighlights(active).map((item) => (
             <li key={item} className="flex gap-4">
               <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent" />

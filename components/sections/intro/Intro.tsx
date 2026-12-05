@@ -18,7 +18,7 @@ export default function Intro() {
               Zeynep Dündar · Software Engineer
             </p>
 
-            <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-normal leading-[1.12] tracking-[-0.035em] text-foreground">              Building software
+            <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">              Building software
               <br />
               <span className="relative isolate inline-block font-serif font-normal italic">
                 people use
@@ -55,7 +55,7 @@ export default function Intro() {
           </div>
 
           <div className="order-3 text-left lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start">
-            <p className="text-body-lg max-w-lg text-foreground/70 lg:mt-8">
+            <p className="text-body-lg max-w-lg text-foreground/80 lg:mt-8">
               From complex enterprise systems to independently shipped web and
               mobile products, I bring ideas from architecture to launch.
             </p>

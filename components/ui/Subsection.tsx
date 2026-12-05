@@ -11,7 +11,7 @@ export function Subsection({ label, description, children, className = "" }: Sub
     <div className={`mt-24 border-t border-foreground/10 pt-12 ${className}`.trim()}>
       <span className="text-meta">{label}</span>
       {description && (
-        <div className="text-body-lg mt-4 max-w-2xl text-foreground/70">{description}</div>
+        <div className="text-body-lg mt-4 max-w-2xl text-foreground/80">{description}</div>
       )}
       {children}
     </div>

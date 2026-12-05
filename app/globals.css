@@ -51,11 +51,11 @@
   }
 
   .text-body-lg {
-    @apply text-base sm:text-lg font-light leading-relaxed;
+    @apply text-base sm:text-lg font-normal leading-relaxed;
   }
 
   .text-body {
-    @apply text-sm sm:text-base font-light leading-relaxed;
+    @apply text-sm sm:text-base font-normal leading-relaxed;
   }
 
   .text-meta {

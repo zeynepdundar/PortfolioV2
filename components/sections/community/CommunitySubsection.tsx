@@ -31,7 +31,7 @@ export function CommunitySubsection() {
               ) : (
                 <span className="text-body font-medium text-foreground">{item.name}</span>
               )}
-              <p className="mt-1 text-body text-foreground/70">{item.description}</p>
+              <p className="mt-1 text-body text-foreground/80">{item.description}</p>
               {item.image && (
                 <Image
                   src={item.image.src}

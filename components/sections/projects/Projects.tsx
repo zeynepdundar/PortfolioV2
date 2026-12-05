@@ -339,7 +339,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
           )}
         </header>
 
-        <div className="text-body-lg mt-5 max-w-lg space-y-4 text-foreground/70">
+        <div className="text-body-lg mt-5 max-w-lg space-y-4 text-foreground/80">
           {project.summary.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -352,7 +352,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
               return (
                 <li key={feature.text} className="flex items-center gap-4">
                   <Icon aria-hidden strokeWidth={1.6} className="h-5 w-5 shrink-0 text-foreground/80" />
-                  <span className="text-body text-foreground/70">
+                  <span className="text-body text-foreground/80">
                     {feature.text}
                   </span>
                 </li>
@@ -456,7 +456,7 @@ function ExperimentItem({ project }: { project: Project }) {
       <h4 className="text-title mt-4 text-foreground/90 group-hover:text-foreground">
         {project.title}
       </h4>
-      <p className="text-body mt-1 text-foreground/70">
+      <p className="text-body mt-1 text-foreground/80">
         {project.summary[0]}
       </p>
     </a>

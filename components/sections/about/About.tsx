@@ -34,7 +34,7 @@ export default function About() {
 
           {/* About narrative */}
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-            <div className="max-w-2xl space-y-5 text-body-lg text-foreground/70">
+            <div className="max-w-2xl space-y-5 text-body-lg text-foreground/80">
               <p className="text-foreground">
                 I&apos;m a software engineer with a frontend focus, building web and cross-platform mobile applications since 2018.
               </p>

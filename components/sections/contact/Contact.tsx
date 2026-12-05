@@ -13,14 +13,14 @@ export default function Contact() {
           />
 
           <div className="max-w-2xl space-y-4">
-            <p className="text-body-lg text-foreground/70">
+            <p className="text-body-lg text-foreground/80">
               I think this is the beginning of something great, and I&apos;d love to
               hear from you. Whether you want to discuss a project, talk about
               frontend architecture, or just share a good joke — my inbox is
               always open.
             </p>
 
-            <p className="text-body-lg text-foreground/70">
+            <p className="text-body-lg text-foreground/80">
               You can also ask me about motorcycles, help me practice Spanish,
               or just say hello <span className="not-italic">👋</span>
             </p>

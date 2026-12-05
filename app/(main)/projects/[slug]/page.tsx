@@ -71,7 +71,7 @@ export default async function ProjectDetailsPage({
             >
               {project.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+            <p className="mt-4 text-lg leading-relaxed text-foreground/80">
               {details?.headline ?? project.summary[0]}
             </p>
 
@@ -217,7 +217,7 @@ export default async function ProjectDetailsPage({
           <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr]">
             <div className="space-y-6">
               <p className="text-meta">Overview</p>
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/70">
+              <div className="space-y-5 text-lg leading-relaxed text-foreground/80">
                 {(details?.overview ?? project.summary).map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -228,7 +228,7 @@ export default async function ProjectDetailsPage({
               {details?.highlights?.length ? (
                 <div className="space-y-4">
                   <h3 className="text-meta">Highlights</h3>
-                  <ul className="space-y-3 text-base text-foreground/75">
+                  <ul className="space-y-3 text-base text-foreground/80">
                     {details.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span
@@ -245,7 +245,7 @@ export default async function ProjectDetailsPage({
               {details?.scope?.length ? (
                 <div className="space-y-4">
                   <h3 className="text-meta">My role &amp; scope</h3>
-                  <ul className="space-y-3 text-base text-foreground/75">
+                  <ul className="space-y-3 text-base text-foreground/80">
                     {details.scope.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span
@@ -277,7 +277,7 @@ export default async function ProjectDetailsPage({
               </h2>
 
               <h3 className="text-meta mt-12">The problem</h3>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/70">
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/80">
                 {details.deepDive.problem.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -297,7 +297,7 @@ export default async function ProjectDetailsPage({
               </ol>
 
               <h3 className="text-meta mt-12">What I built</h3>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/70">
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/80">
                 {details.deepDive.decision.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
