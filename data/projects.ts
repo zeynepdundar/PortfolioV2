@@ -80,6 +80,8 @@ export type Project = {
   /** Two short capability lines with icons, shown on the home card. */
   features?: ProjectFeature[];
   screens?: { src: string; caption: string }[];
+  /** Landscape web-app screenshots shown on the details page after the phone walkthrough. */
+  webScreens?: { src: string; caption: string }[];
   /** Link preview image for the project's details page (Open Graph / Twitter), 1200×627. */
   ogImage?: string;
   demoVideo?: string;
@@ -90,6 +92,15 @@ export type Project = {
     overview?: string[];
     highlights?: string[];
     scope?: string[];
+    /** One engineering decision told in depth: problem, options, decision, result. */
+    deepDive?: {
+      title: string;
+      problem: string[];
+      options: { name: string; verdict: string }[];
+      decision: string[];
+      results: ProjectMetric[];
+      resultsNote?: string;
+    };
   };
 };
 
@@ -229,38 +240,108 @@ export const projects: Project[] = [
     },
   },
   {
-    eyebrow: "INDEPENDENT PRODUCT · FOUNDER · WEB",
+    eyebrow: "INDEPENDENT PRODUCT",
+    slug: "myshelfie",
     title: "MyShelfie",
     category: "Product & Systems",
-    role: "Founder & Solo Engineer",
+    role: "Solo Engineer · Design to App Store",
     layout: "fan",
     media: [
-      { type: "image", src: "/images/myshelfie/landing.webp", alt: "MyShelfie landing page" },
-      { type: "image", src: "/images/myshelfie/library.webp", alt: "MyShelfie library" },
-      { type: "image", src: "/images/myshelfie/statistics.webp", alt: "MyShelfie reading statistics" },
+      { type: "image", src: "/images/myshelfie/cover-tall.webp", alt: "MyShelfie on iPhone: statistics, library and treasures screens" },
+      { type: "image", src: "/images/myshelfie/hero.webp", alt: "MyShelfie web landing page" },
+      { type: "image", src: "/images/myshelfie/library-shelf.webp", alt: "MyShelfie web library" },
     ],
     summary: [
-      "A bilingual reading tracker for logging books, saving quotes, and exploring reading stats, with no sign-up needed to start.",
-      "I designed, built, and launched it solo, owning the Next.js frontend, Node.js API, and PostgreSQL data model. Guests can create an account without losing their reading data.",
+      "A bilingual reading journal, live on the App Store and the web: keep your shelf, set a yearly reading goal, save the lines you loved, and share your year in books.",
+      "I designed, built, and shipped it on my own: a TypeScript monorepo with a Next.js web app, an Expo iOS app, and an Express + PostgreSQL API, searching a self-hosted catalog of 750k books.",
     ],
     metrics: [
-      { value: "Live", label: "Public web app" },
+      { value: "Web + iOS", label: "Live on the App Store" },
+      { value: "750k", label: "Self-hosted book catalog" },
       { value: "EN / TR", label: "Fully localized" },
-      { value: "Monorepo", label: "Web · API · Mobile" },
     ],
-    tech: ["Next.js", "React", "TypeScript", "Firebase", "next-intl", "Recharts", "Tailwind CSS"],
-    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Firebase Auth"],
+    tech: ["Next.js", "React Native", "Expo", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Firebase Auth", "TanStack Query", "Tailwind CSS", "pnpm workspaces"],
+    tags: ["Next.js", "Expo", "TypeScript", "Express", "PostgreSQL"],
+    ogImage: "/images/myshelfie/og.png",
     screens: [
-      { src: "/images/myshelfie/landing.webp", caption: "Landing — start a bookshelf, no sign-up needed" },
-      { src: "/images/myshelfie/library.webp", caption: "Library — want to read, in progress & finished" },
-      { src: "/images/myshelfie/add-book-search.webp", caption: "Add a book — search Google Books or add by hand" },
-      { src: "/images/myshelfie/statistics.webp", caption: "Statistics — books and pages read across the year" },
+      { src: "/images/myshelfie/ios/library.webp", caption: "Library — reading, read and want to read at a glance" },
+      { src: "/images/myshelfie/ios/book.webp", caption: "Book detail — status, dates, rating and quotes" },
+      { src: "/images/myshelfie/ios/goal.webp", caption: "Yearly goal with pace, plus weekly reading days" },
+      { src: "/images/myshelfie/ios/stats.webp", caption: "Statistics — books and pages, month by month" },
+      { src: "/images/myshelfie/ios/recap.webp", caption: "Year in books — story cards rendered on the device" },
+      { src: "/images/myshelfie/ios/treasures.webp", caption: "Treasures — favorite books and handwritten quote pages" },
+      { src: "/images/myshelfie/ios/add-quote.webp", caption: "Add a quote with its page and a note" },
     ],
-    statusNote:
-      "Google Books search, reading statistics, favorites & quotes, CSV export, guest-to-account sign-in, and self-serve account deletion.",
+    webScreens: [
+      { src: "/images/myshelfie/hero.webp", caption: "Landing — start a bookshelf, no sign-up needed" },
+      { src: "/images/myshelfie/library-shelf.webp", caption: "Web library with the Want to Read shelf" },
+      { src: "/images/myshelfie/treasures.webp", caption: "Treasures on the web" },
+      { src: "/images/myshelfie/features.webp", caption: "Your year in reading, and the lines you loved" },
+    ],
     links: [
-      { label: "Live app", href: "https://myshelfie.space" },
+      { label: "Read the case study", href: "/projects/myshelfie", placement: "card" },
+      { label: "Web app", href: "https://myshelfie.space", icon: "website" },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/app/id6819281264",
+        icon: "appStore",
+      },
+      { label: "Source code", href: "https://github.com/zeynepdundar/MyShelfie", icon: "github" },
     ],
+    details: {
+      headline:
+        "A calm reading journal for iOS and the web, built and shipped solo: one TypeScript codebase, one API, and a self-hosted book catalog behind search.",
+      overview: [
+        "MyShelfie keeps your books, your reading goal, and the lines you loved in one place, in English and Turkish. You can start as a guest in seconds and link an account later without losing anything.",
+        "I own all of it: product and visual design, the Next.js web app, the Expo iOS app, the Express API and its PostgreSQL databases, hosting, and the App Store release. Web and mobile share one API and a shared types package, so features ship on both surfaces from the same logic.",
+      ],
+      highlights: [
+        "One CSV importer shared by web and iOS — reads Goodreads, StoryGraph and 1000Kitap exports and de-duplicates against your library",
+        "Guest-first auth: anonymous Firebase accounts link to email or Google on the same uid, so no data migration is ever needed",
+        "Shareable year-in-books cards rendered on the device (1080×1920), with nothing uploaded to the server",
+        "Safe account deletion: re-authenticates before removing data, so an expired session can't leave a half-deleted account",
+      ],
+      scope: [
+        "Product, UX and visual design, including the App Store assets (generated by a script)",
+        "pnpm monorepo: Next.js 15 web, Expo iOS app, Express 5 API, shared TypeScript types",
+        "PostgreSQL + Prisma on Neon, API on Render, web on Vercel, Firebase Auth",
+        "Server state with TanStack Query, optimistic updates with rollback",
+        "Full EN / TR localization, CI type checks on every push, App Store release",
+      ],
+      deepDive: {
+        title: "Deep dive: making book search reliable",
+        problem: [
+          "Search is how readers add books to their shelves. MyShelfie originally relied on the Google Books API for every search. Even with an API key, rate limits and intermittent failures could prevent readers from adding a book. The same failure could block a core flow during App Store review.",
+          "Search also needed to work the way Turkish readers type. A query like \u201csuc ve ceza\u201d should match Suç ve Ceza and surface Turkish editions first. The original search did neither reliably.",
+        ],
+        options: [
+          {
+            name: "Stay on Google Books, add retries and caching",
+            verdict: "Cheapest, but the core risk stays: a third-party outage still breaks the main flow.",
+          },
+          {
+            name: "Reuse BookSwap's editions table",
+            verdict: "The data was already there, but it's another product's production database. Coupling a second app to it puts both at risk.",
+          },
+          {
+            name: "Build my own catalog from Open Library dumps",
+            verdict: "More work up front, but I own uptime, ranking and Turkish matching. The data is CC0 and the hosting stays free.",
+          },
+        ],
+        decision: [
+          "I went with my own catalog. A build script streams the 13 GB Open Library dumps and keeps English and Turkish editions with an ISBN, a title and a cover: 750k rows, about 350 MB. That didn't fit next to app data under Neon's 1 GB free-tier limit, so the catalog has its own database.",
+          "A refresh loads into a new table, builds its indexes, then swaps it in with a rename inside one transaction, so search never goes down. Queries use pg_trgm word similarity over text folded on both sides (case, diacritics, Turkish dotted and dotless i), ranked by similarity and then popularity. ISBN-shaped queries skip all that and hit an index. Google Books stays only as a fallback.",
+        ],
+        results: [
+          { value: "131 ms", label: "Median search time" },
+          { value: "349 ms", label: "95th percentile" },
+          { value: "0 / 52", label: "Failed searches" },
+          { value: "20 / 20", label: "Turkish titles in the top 3, typed without diacritics" },
+        ],
+        resultsNote:
+          "Measured in December 2026 from a laptop in Istanbul: 26 Turkish and English titles, two rounds each, calling the catalog search function directly against the production catalog database (network round trip and SQL query included; the Render API hop and the Google Books fallback are not); “failed” counts searches that returned an error.",
+      },
+    },
   },
   {
     eyebrow: "ACCENTURE · FRONTEND ENGINEER · 2021–2022",
