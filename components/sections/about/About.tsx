@@ -12,12 +12,14 @@ import { showCommunity } from "@/data/community";
 
 export default function About() {
   const coreTechnologies = [
-    "React",
-    "React Native",
-    "TypeScript",
-    "Angular",
-    "Next.js",
-    "Node.js",
+    {
+      label: "Frontend",
+      items: ["React", "Next.js", "TypeScript", "Angular", "React Native"],
+    },
+    {
+      label: "Backend & data",
+      items: ["Node.js", "Express", "PostgreSQL", "Prisma"],
+    },
   ];
 
   return (
@@ -49,11 +51,18 @@ export default function About() {
 
             <aside className="lg:self-start">
               <h3 className="text-meta">Core Technologies</h3>
-              <ul className="mt-6 grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-8 gap-y-3 text-body text-foreground/80">
-                {coreTechnologies.map((tech) => (
-                  <li key={tech}>{tech}</li>
+              <div className="mt-6 space-y-6">
+                {coreTechnologies.map((group) => (
+                  <div key={group.label}>
+                    <p className="text-xs font-medium text-foreground/50">{group.label}</p>
+                    <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3 text-body text-foreground/80">
+                      {group.items.map((tech) => (
+                        <li key={tech}>{tech}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
               <div className="mt-8">
                 <a
