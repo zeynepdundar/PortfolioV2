@@ -147,7 +147,36 @@ export default async function ProjectDetailsPage({
                 ))}
               </div>
             </div>
-          ) : (
+          ) : null}
+
+          {/* Web app screenshots (landscape), shown after the phone walkthrough */}
+          {project.screens?.length && project.webScreens?.length ? (
+            <div className="mt-20">
+              <p className="text-meta mb-8">On the web</p>
+              <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+                {project.webScreens.map((screen) => (
+                  <figure key={screen.src} className="flex flex-col">
+                    <div className="overflow-hidden rounded-2xl border border-border/40 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.45)]">
+                      <div className="relative aspect-[1800/992] w-full">
+                        <Image
+                          src={screen.src}
+                          alt={screen.caption}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 520px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                    <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                      {screen.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {!project.screens?.length && (
             /* Fallback: landscape media grid for non-app projects */
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {project.media.map((item, idx) => (
@@ -233,6 +262,66 @@ export default async function ProjectDetailsPage({
           </div>
         </SectionContainer>
       </section>
+
+      {/* Deep dive: one engineering decision */}
+      {details?.deepDive && (
+        <section className="w-full py-20">
+          <SectionContainer>
+            <div className="max-w-3xl">
+              <p className="text-meta">Engineering</p>
+              <h2
+                className="mt-3 text-3xl tracking-tight text-foreground/90 sm:text-4xl"
+                style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+              >
+                {details.deepDive.title}
+              </h2>
+
+              <h3 className="text-meta mt-12">The problem</h3>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/70">
+                {details.deepDive.problem.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+
+              <h3 className="text-meta mt-12">Options I weighed</h3>
+              <ol className="mt-4 space-y-5">
+                {details.deepDive.options.map((option, i) => (
+                  <li key={option.name} className="flex gap-4">
+                    <span className="mt-0.5 text-sm tabular-nums text-foreground/40">{i + 1}</span>
+                    <div>
+                      <p className="font-medium text-foreground/85">{option.name}</p>
+                      <p className="mt-1 text-base leading-relaxed text-foreground/65">{option.verdict}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <h3 className="text-meta mt-12">What I built</h3>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/70">
+                {details.deepDive.decision.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+
+              <h3 className="text-meta mt-12">Result</h3>
+              <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+                {details.deepDive.results.map((metric) => (
+                  <div key={metric.label}>
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd className="text-3xl tracking-tight text-foreground/90">{metric.value}</dd>
+                    <dd className="mt-1 text-sm leading-snug text-foreground/55">{metric.label}</dd>
+                  </div>
+                ))}
+              </dl>
+              {details.deepDive.resultsNote && (
+                <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                  {details.deepDive.resultsNote}
+                </p>
+              )}
+            </div>
+          </SectionContainer>
+        </section>
+      )}
     </div>
   );
 }
