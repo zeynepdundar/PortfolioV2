@@ -2,6 +2,7 @@
 import "./globals.css";
 import localFont from "next/font/local";
 import Providers from "@/components/Providers";
+import { Analytics } from "@vercel/analytics/next";
 
 
 export const metadata = {
@@ -54,6 +55,7 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
