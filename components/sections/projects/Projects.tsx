@@ -305,7 +305,10 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+      className={`grid items-center gap-8 lg:gap-14 ${
+        // The visual gets a little more width than the text so the two sides weigh the same.
+        mediaLeft ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"
+      }`}
     >
       <div className={mediaLeft ? "lg:order-1" : "lg:order-2"}>
         <ProjectVisual project={project} priority={index === 0} />
@@ -359,7 +362,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
         ) : null}
 
         {project.tags?.length ? (
-          <p className="mt-5 text-[13px] leading-6 text-foreground/50 sm:text-sm">
+          <p className="mt-5 text-[13px] leading-6 text-foreground/60 sm:text-sm">
             {project.tags.join(" · ")}
           </p>
         ) : null}

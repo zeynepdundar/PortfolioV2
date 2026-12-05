@@ -1,5 +1,5 @@
 /** Shared content column — the header uses it too so the logo and nav line up with page content. */
-export const CONTENT_WIDTH = "mx-auto w-full max-w-5xl px-6";
+export const CONTENT_WIDTH = "mx-auto w-full max-w-6xl px-6";
 
 type SectionContainerProps = {
   children: React.ReactNode;

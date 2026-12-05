@@ -9,30 +9,21 @@ type Orb = {
   animation: string;
 };
 
+// Warm hues only (rose, magenta, amber) so project visuals keep their own colours.
 const orbs: Orb[] = [
   {
     className: "-top-40 -left-32 h-[40rem] w-[40rem]",
-    color: "rgba(255,104,93,0.55)", // warm rose
+    color: "rgba(255,104,93,0.45)", // warm rose
     animation: "orb-float-a 36s ease-in-out infinite",
   },
   {
     className: "-top-32 -right-40 h-[42rem] w-[42rem]",
-    color: "rgba(214,122,163,0.50)", // brand pink / magenta
+    color: "rgba(214,122,163,0.42)", // brand pink / magenta
     animation: "orb-float-b 44s ease-in-out infinite",
   },
   {
-    className: "top-[8%] left-[32%] h-[34rem] w-[34rem]",
-    color: "rgba(81,85,255,0.38)", // indigo
-    animation: "orb-float-c 50s ease-in-out infinite",
-  },
-  {
-    className: "top-[34%] -left-24 h-[30rem] w-[30rem]",
-    color: "rgba(84,237,255,0.32)", // cyan
-    animation: "orb-float-b 40s ease-in-out infinite",
-  },
-  {
     className: "top-[28%] -right-24 h-[32rem] w-[32rem]",
-    color: "rgba(255,202,85,0.38)", // amber
+    color: "rgba(255,202,85,0.32)", // amber
     animation: "orb-float-a 46s ease-in-out infinite",
   },
 ];
