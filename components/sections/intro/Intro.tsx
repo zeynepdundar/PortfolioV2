@@ -7,9 +7,6 @@ import { Button } from "../../ui/Button";
 
 const handwriting = Caveat({ subsets: ["latin"], weight: ["400"] });
 
-/** Plump four-point sparkle, drawn as an outline. */
-const SPARKLE_PATH = "M16 3 Q18.6 13.4 29 16 Q18.6 18.6 16 29 Q13.4 18.6 3 16 Q13.4 13.4 16 3Z";
-
 export default function Intro() {
   return (
     <PageSection id="home">
@@ -61,10 +58,6 @@ export default function Intro() {
             <p className="text-body-lg max-w-lg text-foreground/70 lg:mt-8">
               From complex enterprise systems to independently shipped web and
               mobile products, I bring ideas from architecture to launch.
-            </p>
-
-            <p className="mt-4 max-w-lg text-[13px] font-medium leading-6 tracking-[0.01em] text-foreground/60 sm:text-sm">
-              Frontend Architecture · Full-Stack Engineering · Product Engineering
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -119,26 +112,6 @@ export default function Intro() {
                 sizes="(max-width: 1023px) 200px, 240px"
                 className="object-cover object-top contrast-[0.95]"
               />
-            </div>
-
-            {/* ---- Foreground: two outline sparkles on the diagonal, clear of the photo ---- */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-foreground/70">
-              {[
-                "-right-[24%] -top-[17%] h-10 w-10 rotate-6",
-                "-left-[24%] -bottom-[13%] h-8 w-8 -rotate-6",
-              ].map((position) => (
-                <svg
-                  key={position}
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinejoin="round"
-                  className={`absolute ${position}`}
-                >
-                  <path d={SPARKLE_PATH} />
-                </svg>
-              ))}
             </div>
 
             {/* Mobile: small handwritten caption under the photo (side note shows from sm up) */}
