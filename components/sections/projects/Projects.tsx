@@ -480,7 +480,7 @@ export default function Projects() {
             subtitle="Selected work across enterprise platforms, product engineering, and independent ventures."
           />
 
-          <div className="space-y-18">
+          <div className="space-y-18 lg:space-y-28">
             {featured.map((project, idx) => (
               <FeaturedRow key={project.title} project={project} index={idx} />
             ))}
