@@ -7,6 +7,8 @@ import { personalPhotos } from "@/data/photoGallery";
 import { ExperienceTabs } from "@/components/ui/ExperienceTabs";
 import { experiences } from "@/data/experiences";
 import { ArrowUpRight } from "lucide-react";
+import { CommunitySubsection } from "@/components/sections/community/CommunitySubsection";
+import { showCommunity } from "@/data/community";
 
 export default function About() {
   const coreTechnologies = [
@@ -87,6 +89,9 @@ export default function About() {
           >
             <ExperienceTabs experiences={experiences} />
           </Subsection>
+
+          {/* Community history — hidden until showCommunity is true (data/community.ts) */}
+          {showCommunity && <CommunitySubsection />}
         </div>
       </SectionContainer>
     </PageSection>
