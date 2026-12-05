@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.zeynepdundar.me/sitemap.xml",
+    sitemap: "https://zeynepdundar.me/sitemap.xml",
   };
 }
