@@ -98,7 +98,7 @@ function RolePanel({ exp }: { exp: Experience }) {
           aria-label={`${exp.company} website`}
           className="group shrink-0"
         >
-          <div className="relative flex size-16 items-center justify-center overflow-hidden rounded-2xl border border-foreground/5 bg-background shadow-sm transition-transform duration-300 group-hover:scale-105 sm:size-[72px]">
+          <div className="relative flex size-16 items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 bg-background transition-transform duration-300 group-hover:scale-105 sm:size-[72px]">
             <Image
               src={exp.logo}
               alt={exp.company}
@@ -189,7 +189,7 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${exp.company} website`}
-              className="relative mt-0.5 size-11 shrink-0 overflow-hidden rounded-xl border border-foreground/5 bg-background shadow-sm transition-transform duration-300 hover:scale-105"
+              className="relative mt-0.5 size-11 shrink-0 overflow-hidden rounded-xl border border-foreground/10 bg-background transition-transform duration-300 hover:scale-105"
             >
               <Image src={exp.logo} alt="" fill className="object-contain p-2" sizes="44px" />
             </a>
