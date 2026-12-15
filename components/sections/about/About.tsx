@@ -83,7 +83,7 @@ export default function About() {
             label="Work"
             description={
               <p>
-              Currently, I&apos;m working as a Software Engineer at{" "}
+              Most recently, I worked as a Full-Stack Software Engineer at{" "}
               <a
                 href="https://oraxai.com"
                 target="_blank"
@@ -92,7 +92,7 @@ export default function About() {
               >
                 OraxAI
               </a>
-              , building full-stack applications and customer portals for an AI-powered enterprise logistics platform. Alongside frontend and mobile architecture, I frequently craft thoughtful UI/UX designs in Figma, bringing ideas cleanly from concept to code.
+              , building a quality management system and a customer portal for an AI-powered logistics platform. Alongside frontend and mobile architecture, I often design UI/UX in Figma and take ideas from concept to code.
               </p>
             }
           >

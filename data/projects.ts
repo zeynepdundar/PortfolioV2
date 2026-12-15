@@ -109,7 +109,7 @@ export const projects: Project[] = [
     eyebrow: "ORAXAI",
     title: "Quality Management System",
     category: "Product & Systems",
-    role: "Senior Software Engineer · Sole Developer",
+    role: "Full-Stack Software Engineer · Sole Developer",
     display: "showcase",
     brand: { mark: "orax" },
     layout: "single",

@@ -16,9 +16,9 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    role: "Software Engineer",
+    role: "Full-Stack Software Engineer",
     company: "OraxAI",
-    period: "Apr 2026 – Present",
+    period: "Apr 2026 – Nov 2026",
     description:
       "Architecting and delivering full-stack enterprise solutions for AI-powered logistics platform workflows. Building Quality Management Systems (QMS) and scalable customer portals using React, TypeScript, and modern frontend design systems.",
     highlights: [
@@ -67,7 +67,7 @@ export const experiences: Experience[] = [
   {
     role: "Software Engineer (Part-Time)",
     company: "VakıfBank",
-    period: "Nov 2019 – Sep 2020",
+    period: "Dec 2019 – Sep 2020",
     description:
       "Worked on core banking software solutions, assisting in backend integration and user interface components for internal enterprise systems.",
     logo: "/logos/vakifbank.png",
