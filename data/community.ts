@@ -87,6 +87,12 @@ export const communityItems: CommunityItem[] = [
     category: "Entrepreneurship",
     description:
       "Worked as a project assistant at ITU's startup incubator. I was on the event team at Big Bang 2015 and represented Çekirdek at the ITU Promotion Days on Ayazağa Campus in February 2016.",
+    image: {
+      src: "/images/community/itu-cekirdek-promotion-days-2016.webp",
+      alt: "Talking to visiting students at the İTÜ Çekirdek stand during the ITU Promotion Days",
+      width: 960,
+      height: 536,
+    },
   },
   {
     period: "2015–2016",
