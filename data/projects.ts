@@ -134,112 +134,6 @@ export const projects: Project[] = [
     links: [{ label: "Visit our landing page", href: "https://oraxai.com" }],
   },
   {
-    eyebrow: "LINGA · 2023–2026",
-    title: "LINGA BackOffice",
-    category: "Product & Systems",
-    role: "Frontend Engineer",
-    layout: "single",
-    media: [
-      { type: "image", src: "/images/linga.png", alt: "Linga platform" },
-    ],
-    summary: [
-      "The back office of an enterprise restaurant platform, used for daily restaurant operations and administration.",
-      "I migrated its core modules from AngularJS to modern Angular with predictable RxJS/NgRx state, improving performance and making high-traffic screens easier to extend with lower regression risk.",
-    ],
-    metrics: [
-      { value: "Legacy → Modern", label: "Migration" },
-      { value: "RxJS / NgRx", label: "State management" },
-      { value: "Enterprise", label: "Restaurant platform" },
-    ],
-    tech: ["Angular", "TypeScript", "RxJS", "NgRx", "SCSS"],
-    tags: ["Angular", "TypeScript", "RxJS", "NgRx"],
-    statusNote:
-      "Improved performance and maintainability across core back-office modules, supporting high-frequency POS and administrative workflows.",
-    links: [{ label: "Company website", href: "https://www.lingapos.com/" }],
-  },
-  {
-    eyebrow: "INDEPENDENT PRODUCT · CO-FOUNDER · MOBILE LEAD",
-    slug: "bookswap",
-    title: "BookSwap",
-    category: "Product & Systems",
-    role: "Co-Founder & Lead Engineer",
-    layout: "overlap",
-    // The cover is 16:9; the default 16:10 frame cropped its sides and cut the right phone.
-    mediaAspect: "16 / 9",
-    media: [
-      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
-      { type: "video", src: "/videos/book-swap.mp4", alt: "Book swap demo" },
-      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
-    ],
-    summary: [
-      "A peer-to-peer book exchange app, live on the App Store and Google Play.",
-      "Co-founded and launched with a backend engineer. I own the mobile architecture, development, releases, and production monitoring, including ISBN scanning against a 28M+ title catalog and swap workflows with integrated real-time chat.",
-    ],
-    metrics: [
-      { value: "28M+", label: "Book catalog" },
-      { value: "iOS & Android", label: "Mobile release" },
-      { value: "Real-time", label: "In-app chat" },
-    ],
-    tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase", "PostgreSQL", "Next.js"],
-    tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase"],
-    demoVideo: "/videos/book-swap.mp4",
-    ogImage: "/images/bookswap/og.png",
-    screens: [
-      { src: "/images/bookswap/onboarding.png", caption: "Onboarding — build your infinite library" },
-      { src: "/images/bookswap/home.png", caption: "Home — books near you & most wanted" },
-      { src: "/images/bookswap/book-detail.png", caption: "Book detail — people nearby you can swap with" },
-      { src: "/images/bookswap/owner-profile.png", caption: "Owner profile — library, wishlist & swaps" },
-      { src: "/images/bookswap/discover.png", caption: "Discover — search 28M+ titles" },
-      { src: "/images/bookswap/scanner.png", caption: "Barcode scan — add a book by ISBN" },
-      { src: "/images/bookswap/add-book.png", caption: "Add to your library or wishlist" },
-      { src: "/images/bookswap/swap-proposal.png", caption: "Swap proposal — offer a trade" },
-      { src: "/images/bookswap/offer-sent.png", caption: "Offer sent — a chat opens once it's accepted" },
-      { src: "/images/bookswap/swaps-received.png", caption: "Incoming swaps — accept or decline" },
-      { src: "/images/bookswap/chat.png", caption: "Chat tied to each swap" },
-      { src: "/images/bookswap/profile.png", caption: "Profile — library, wishlist & settings" },
-    ],
-    links: [
-      { label: "Read the case study", href: "/projects/bookswap", placement: "card" },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/app/book-swaps/id6476162048",
-        icon: "appStore",
-      },
-      {
-        label: "Google Play",
-        href: "https://play.google.com/store/apps/details?id=com.harmony.bookswap.android",
-        icon: "googlePlay",
-      },
-      {
-        label: "Website",
-        href: "https://www.bookswapapp.com/",
-        icon: "website",
-      },
-      // TODO: add the GitHub repo URL
-      // { label: "GitHub", href: "https://github.com/<owner>/<repo>", icon: "github", placement: "detail" },
-    ],
-    details: {
-      headline:
-        "A mobile-first marketplace app for physical book exchange — featuring ISBN scanning, state-driven swap workflows, and real-time messaging.",
-      overview: [
-        "BookSwap turns read books into new discoveries. Users scan barcodes to build digital shelves, browse a 28M+ title database, and initiate local trade proposals seamlessly.",
-        "I led the product development end-to-end: designing the UX, engineering the React Native cross-platform architecture, integrating dynamic state machines for swap flows, and launching on the App Store.",
-      ],
-      highlights: [
-        "High-performance barcode scanning & instant ISBN lookup (28M+ database)",
-        "Stateful swap engine supporting multi-step exchange negotiation",
-        "Real-time messaging architecture tied directly to swap contexts",
-        "Dedicated Next.js marketing web app optimized for SEO and conversion",
-      ],
-      scope: [
-        "Product vision, UX design, and component hierarchy",
-        "React Native & Expo cross-platform mobile architecture",
-        "Global state design (Redux Toolkit) & backend integration",
-        "App Store deployment, marketing landing page, and analytics tracking",
-      ],
-    },
-  },
-  {
     eyebrow: "INDEPENDENT PRODUCT",
     slug: "myshelfie",
     title: "MyShelfie",
@@ -344,6 +238,112 @@ export const projects: Project[] = [
     },
   },
   {
+    eyebrow: "LINGA · 2023–2026",
+    title: "LINGA BackOffice",
+    category: "Product & Systems",
+    role: "Frontend Engineer",
+    layout: "single",
+    media: [
+      { type: "image", src: "/images/linga.png", alt: "Linga platform" },
+    ],
+    summary: [
+      "The back office of an enterprise restaurant platform, used for daily restaurant operations and administration.",
+      "As part of the migration team, I moved core modules from AngularJS to modern Angular with predictable RxJS/NgRx state, improving performance and making high-traffic screens easier to extend with lower regression risk.",
+    ],
+    metrics: [
+      { value: "Legacy → Modern", label: "Migration" },
+      { value: "RxJS / NgRx", label: "State management" },
+      { value: "Enterprise", label: "Restaurant platform" },
+    ],
+    tech: ["Angular", "TypeScript", "RxJS", "NgRx", "SCSS"],
+    tags: ["Angular", "TypeScript", "RxJS", "NgRx"],
+    statusNote:
+      "Improved performance and maintainability across core back-office modules, supporting high-frequency POS and administrative workflows.",
+    links: [{ label: "Company website", href: "https://www.lingapos.com/" }],
+  },
+  {
+    eyebrow: "INDEPENDENT PRODUCT · CO-FOUNDER · MOBILE LEAD",
+    slug: "bookswap",
+    title: "BookSwap",
+    category: "Product & Systems",
+    role: "Co-Founder & Lead Engineer",
+    layout: "overlap",
+    // The cover is 16:9; the default 16:10 frame cropped its sides and cut the right phone.
+    mediaAspect: "16 / 9",
+    media: [
+      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
+      { type: "video", src: "/videos/book-swap.mp4", alt: "Book swap demo" },
+      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
+    ],
+    summary: [
+      "A peer-to-peer book exchange app, live on the App Store and Google Play.",
+      "Co-founded and launched with a backend engineer. I own the mobile architecture, development, releases, and production monitoring, including ISBN scanning against a 28M+ title catalog and swap workflows with integrated real-time chat.",
+    ],
+    metrics: [
+      { value: "28M+", label: "Book catalog" },
+      { value: "iOS & Android", label: "Mobile release" },
+      { value: "Real-time", label: "In-app chat" },
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase", "PostgreSQL", "Next.js"],
+    tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase"],
+    demoVideo: "/videos/book-swap.mp4",
+    ogImage: "/images/bookswap/og.png",
+    screens: [
+      { src: "/images/bookswap/onboarding.png", caption: "Onboarding — build your infinite library" },
+      { src: "/images/bookswap/home.png", caption: "Home — books near you & most wanted" },
+      { src: "/images/bookswap/book-detail.png", caption: "Book detail — people nearby you can swap with" },
+      { src: "/images/bookswap/owner-profile.png", caption: "Owner profile — library, wishlist & swaps" },
+      { src: "/images/bookswap/discover.png", caption: "Discover — search 28M+ titles" },
+      { src: "/images/bookswap/scanner.png", caption: "Barcode scan — add a book by ISBN" },
+      { src: "/images/bookswap/add-book.png", caption: "Add to your library or wishlist" },
+      { src: "/images/bookswap/swap-proposal.png", caption: "Swap proposal — offer a trade" },
+      { src: "/images/bookswap/offer-sent.png", caption: "Offer sent — a chat opens once it's accepted" },
+      { src: "/images/bookswap/swaps-received.png", caption: "Incoming swaps — accept or decline" },
+      { src: "/images/bookswap/chat.png", caption: "Chat tied to each swap" },
+      { src: "/images/bookswap/profile.png", caption: "Profile — library, wishlist & settings" },
+    ],
+    links: [
+      { label: "Read the case study", href: "/projects/bookswap", placement: "card" },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/app/book-swaps/id6476162048",
+        icon: "appStore",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.harmony.bookswap.android",
+        icon: "googlePlay",
+      },
+      {
+        label: "Website",
+        href: "https://www.bookswapapp.com/",
+        icon: "website",
+      },
+      // TODO: add the GitHub repo URL
+      // { label: "GitHub", href: "https://github.com/<owner>/<repo>", icon: "github", placement: "detail" },
+    ],
+    details: {
+      headline:
+        "A mobile-first marketplace app for physical book exchange — featuring ISBN scanning, state-driven swap workflows, and real-time messaging.",
+      overview: [
+        "BookSwap turns read books into new discoveries. Users scan barcodes to build digital shelves, browse a 28M+ title database, and initiate local trade proposals seamlessly.",
+        "I led the product development end-to-end: designing the UX, engineering the React Native cross-platform architecture, integrating dynamic state machines for swap flows, and launching on the App Store.",
+      ],
+      highlights: [
+        "High-performance barcode scanning & instant ISBN lookup (28M+ database)",
+        "Stateful swap engine supporting multi-step exchange negotiation",
+        "Real-time messaging architecture tied directly to swap contexts",
+        "Dedicated Next.js marketing web app optimized for SEO and conversion",
+      ],
+      scope: [
+        "Product vision, UX design, and component hierarchy",
+        "React Native & Expo cross-platform mobile architecture",
+        "Global state design (Redux Toolkit) & backend integration",
+        "App Store deployment, marketing landing page, and analytics tracking",
+      ],
+    },
+  },
+  {
     eyebrow: "INDEPENDENT PRODUCT · IN PROGRESS",
     slug: "fortunately",
     title: "Fortunately",
@@ -445,7 +445,7 @@ export const projects: Project[] = [
     ],
     summary: [
       "Mercedes-Benz's global B2B portal for partners, live in 19+ markets.",
-      "At Accenture, I built frontend modules and shared design-system components, developing and documenting them in Storybook so teams across markets could reuse them to ship consistent, CMS-driven pages on the live platform.",
+      "At Accenture, I built frontend modules and shared design-system components, developing and documenting them in Storybook so others on my team could reuse them to ship consistent, CMS-driven pages on the live platform.",
     ],
     metrics: [
       { value: "19+", label: "Global markets" },
