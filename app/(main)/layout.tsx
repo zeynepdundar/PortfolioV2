@@ -50,7 +50,6 @@ export default function MainLayout({
         <div className="w-full max-w-6xl flex flex-col">
           {children}
 
-          <div aria-hidden className="h-[var(--bottom-nav-height)]" />
           <Footer />
         </div>
       </main>

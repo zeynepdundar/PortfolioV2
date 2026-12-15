@@ -25,7 +25,7 @@ export default function About() {
   return (
     <PageSection id="about">
       <SectionContainer>
-        <PhotoGallery photos={personalPhotos} className="mb-10" />
+        <PhotoGallery photos={personalPhotos} className="mb-8" />
         <div className="w-full">
           <SectionHeader
             title="About Me"
@@ -54,7 +54,7 @@ export default function About() {
               <div className="mt-6 space-y-6">
                 {coreTechnologies.map((group) => (
                   <div key={group.label}>
-                    <p className="text-xs font-medium text-foreground/50">{group.label}</p>
+                    <p className="text-xs font-medium text-foreground/70">{group.label}</p>
                     <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3 text-body text-foreground/80">
                       {group.items.map((tech) => (
                         <li key={tech}>{tech}</li>

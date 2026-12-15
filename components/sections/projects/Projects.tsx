@@ -317,7 +317,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
       <div className={mediaLeft ? "lg:order-2" : "lg:order-1"}>
         <header>
           {project.eyebrow && (
-            <p className="text-xs font-normal tracking-[0.1em] text-foreground/45">
+            <p className="text-xs font-normal tracking-[0.1em] text-foreground/70">
               {project.eyebrow}
             </p>
           )}
@@ -362,7 +362,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
         ) : null}
 
         {project.tags?.length ? (
-          <p className="mt-5 text-[13px] leading-6 text-foreground/60 sm:text-sm">
+          <p className="mt-5 text-[13px] leading-6 text-foreground/70 sm:text-sm">
             {project.tags.join(" · ")}
           </p>
         ) : null}
@@ -489,6 +489,7 @@ export default function Projects() {
           {experiments.length > 0 && (
             <Subsection
               label="Experiments"
+              className="mt-24!"
               description="Smaller builds for exploring ideas, APIs, and interaction patterns."
             >
               <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

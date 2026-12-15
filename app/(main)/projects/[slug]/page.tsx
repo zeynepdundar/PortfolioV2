@@ -77,7 +77,7 @@ export default async function ProjectDetailsPage({
 
             {/* Tech + links */}
             {project.tech?.length ? (
-              <p className="mt-6 text-sm text-foreground/50">
+              <p className="mt-6 text-sm text-foreground/70">
                 {project.tech.join("  ·  ")}
               </p>
             ) : null}
@@ -287,7 +287,7 @@ export default async function ProjectDetailsPage({
               <ol className="mt-4 space-y-5">
                 {details.deepDive.options.map((option, i) => (
                   <li key={option.name} className="flex gap-4">
-                    <span className="mt-0.5 text-sm tabular-nums text-foreground/40">{i + 1}</span>
+                    <span className="mt-0.5 text-sm tabular-nums text-foreground/70">{i + 1}</span>
                     <div>
                       <p className="font-medium text-foreground/85">{option.name}</p>
                       <p className="mt-1 text-base leading-relaxed text-foreground/65">{option.verdict}</p>
@@ -309,7 +309,7 @@ export default async function ProjectDetailsPage({
                   <div key={metric.label}>
                     <dt className="sr-only">{metric.label}</dt>
                     <dd className="text-3xl tracking-tight text-foreground/90">{metric.value}</dd>
-                    <dd className="mt-1 text-sm leading-snug text-foreground/55">{metric.label}</dd>
+                    <dd className="mt-1 text-sm leading-snug text-foreground/70">{metric.label}</dd>
                   </div>
                 ))}
               </dl>

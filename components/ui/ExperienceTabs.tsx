@@ -28,18 +28,18 @@ export function ExperienceTabs({ experiences }: Props) {
   const active = mainRoles[activeIndex];
 
   return (
-    <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-[220px_1fr] md:gap-10 lg:gap-14">
+    <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[220px_1fr] md:gap-10 lg:gap-14">
       {/* LEFT — Label + tabs */}
       <div className="min-w-0">
         <div className="flex items-center gap-4">
-          <span className="text-xs font-medium text-foreground/50">Experience</span>
+          <span className="text-xs font-medium text-foreground/70">Experience</span>
           <span aria-hidden="true" className="h-px flex-1 bg-foreground/10" />
         </div>
 
         <div
           role="tablist"
           aria-label="Work experience"
-          className="no-scrollbar mt-5 flex gap-1 overflow-x-auto md:mt-6 md:flex-col"
+          className="no-scrollbar mt-5 flex gap-1 overflow-x-auto md:mt-6 md:flex-col md:gap-0"
         >
           {tabs.map((tab, index) => {
             const isActive = index === activeIndex;
@@ -50,7 +50,7 @@ export function ExperienceTabs({ experiences }: Props) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(index)}
-                className={`relative shrink-0 whitespace-nowrap rounded-md px-5 py-2.5 text-left text-body transition-colors duration-200 md:whitespace-normal
+                className={`relative min-h-11 shrink-0 whitespace-nowrap rounded-md px-5 py-2 text-left text-body transition-colors duration-200 md:whitespace-normal
                   ${
                     isActive
                       ? "bg-accent/10 font-medium text-accent"
@@ -121,7 +121,7 @@ function RolePanel({ exp }: { exp: Experience }) {
             <span aria-hidden="true" className="hidden text-foreground/30 sm:inline">
               ·
             </span>
-            <p className="text-sm text-foreground/60">
+            <p className="text-sm text-foreground/70">
               {period}
               {isCurrent && <span className="text-accent"> · Current role</span>}
             </p>
@@ -159,8 +159,8 @@ function RolePanel({ exp }: { exp: Experience }) {
       {/* Tech stack — plain text, no chips */}
       {exp.stack?.length ? (
         <div className="mt-8">
-          <span className="text-xs font-medium text-foreground/50">Tech stack</span>
-          <p className="mt-3 text-[13px] leading-6 text-foreground/60 sm:text-sm">
+          <span className="text-xs font-medium text-foreground/70">Tech stack</span>
+          <p className="mt-3 text-[13px] leading-6 text-foreground/70 sm:text-sm">
             {exp.stack.join(" · ")}
           </p>
         </div>
@@ -179,7 +179,7 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
       >
         Early roles
       </h3>
-      <p className="mt-1 text-sm text-foreground/60">Part-time, alongside my studies</p>
+      <p className="mt-1 text-sm text-foreground/70">Part-time, alongside my studies</p>
 
       <ul className="mt-6 max-w-2xl space-y-6">
         {roles.map((exp) => (
@@ -202,11 +202,11 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
                     {exp.role.replace(/\s*\(part-time\)/i, "")}
                   </span>
                 </h4>
-                <p className="shrink-0 text-sm text-foreground/60">{formatPeriod(exp.period)}</p>
+                <p className="shrink-0 text-sm text-foreground/70">{formatPeriod(exp.period)}</p>
               </div>
               <p className="mt-1 text-body text-foreground/80">{exp.description}</p>
               {exp.stack?.length ? (
-                <p className="mt-1 text-[13px] leading-6 text-foreground/60 sm:text-sm">
+                <p className="mt-1 text-[13px] leading-6 text-foreground/70 sm:text-sm">
                   {exp.stack.join(" · ")}
                 </p>
               ) : null}
