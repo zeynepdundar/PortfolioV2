@@ -4,10 +4,11 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
 
 /**
  * Four engraved anemones in the margins (one on the right edge, a pair in the
- * bottom-right corner, one in the bottom-left), very faint, each with a short
- * shoot from its base. On first load they grow once, staggered, from the stem
- * up through a soft edge (public/images/botanical/anemone.png, tinted to the
- * theme's ink), then everything stays still.
+ * bottom-right corner, one in the bottom-left), very faint. On each page they
+ * grow once, staggered, from the stem up through a soft edge
+ * (public/images/botanical/anemone.png, tinted to the theme's ink). Then each
+ * puts out a few sprigs from its real stem, drawn in the engraving's hand and
+ * ending in a closed bud, one every several seconds, and the corner rests.
  *
  * Finished strokes are kept on an offscreen "paper" so each frame only draws
  * what is still growing. Under reduced motion the finished state is drawn at
@@ -15,15 +16,52 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  */
 
 const SRC = "/images/botanical/anemone.png";
+/** Sprigs each flower grows after blooming (then the corner rests). */
+const SPRIGS_PER_FLOWER = 5;
+
+/** The engraving is fetched once per visit and shared by every page. */
+let engraving: Promise<HTMLImageElement> | null = null;
+function loadEngraving() {
+  engraving ??= new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.src = SRC;
+  });
+  return engraving;
+}
+/**
+ * The engraved stem's centre line, measured from the picture as
+ * [row, column] in image px, bottom to top: it bows right in the middle.
+ */
+const STEM_KNOTS: [number, number][] = [
+  [646, 216],
+  [600, 220],
+  [560, 237],
+  [500, 249],
+  [450, 244],
+  [400, 238],
+  [350, 232],
+  [320, 228],
+];
+function stemColumn(row: number) {
+  for (let k = 1; k < STEM_KNOTS.length; k++) {
+    const [y0, x0] = STEM_KNOTS[k - 1];
+    const [y1, x1] = STEM_KNOTS[k];
+    if (row <= y0 && row >= y1) return x0 + ((row - y0) / (y1 - y0)) * (x1 - x0);
+  }
+  return STEM_KNOTS[STEM_KNOTS.length - 1][1];
+}
+
+/** Tinted sprites by ink colour (one per theme). */
+const spriteCache = new Map<string, HTMLCanvasElement>();
 const IMG_W = 468;
 const IMG_H = 646;
 /** Where the stem leaves the bottom of the image, as a share of its width. */
 const STEM_X = 0.46;
-/** The page content column (max-w-6xl); shoots shy away from it. */
-const CONTENT_W = 1152;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const ease = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+// Ease-out: the flower shows up right away, then settles slowly.
+const ease = (p: number) => 1 - Math.pow(1 - p, 3);
 
 type Flower = {
   x: number;
@@ -35,18 +73,24 @@ type Flower = {
   dur: number;
   done: boolean;
   sprouted?: boolean;
+  /** Sprigs grown from the stem since the flower finished, and when the next is due. */
+  sprigs: number;
+  nextSprig: number;
 };
 
-type Shoot = {
-  x: number;
-  y: number;
-  dir: number; // heading in radians (canvas: 0 = right, π/2 = down)
-  curl: number;
+
+/** A bud on a stalk from a flower's stem: quadratic curve x0→x2 via x1. */
+type Sprig = {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  bud: number; // bud length in px
   width: number;
-  steps: number;
-  maxSteps: number;
-  every: number;
-  wait: number;
+  t: number;
+  dur: number;
 };
 
 function botanical(
@@ -56,7 +100,6 @@ function botanical(
   live: Live,
 ): Scene {
   const ink = pal.dark ? "214,186,192" : "86,52,60";
-  const lineAlpha = pal.dark ? 0.12 : 0.15;
   const flowerAlpha = pal.dark ? 0.15 : 0.18;
 
   const paper = document.createElement("canvas");
@@ -66,9 +109,7 @@ function botanical(
   const tctx = tmp.getContext("2d")!;
 
   let flowers: Flower[] = [];
-  let shoots: Shoot[] = [];
-  let grown = 0;
-  let cap = 0;
+  let sprigs: Sprig[] = [];
   let shownW = 0;
   let shownH = 0;
   let dirty = true;
@@ -76,11 +117,7 @@ function botanical(
   let shown = live.intensity;
   let settleWhenReady = false;
 
-  const contentBox = (w: number) => {
-    if (w < 1100) return null;
-    const left = (w - CONTENT_W) / 2 + 24;
-    return { left, right: w - left };
-  };
+
 
   /**
    * Four fixed spots, asymmetric and kept to the right and lower left: one on
@@ -90,11 +127,11 @@ function botanical(
    * bottom corners only, smaller.
    */
   const SPOTS = [
-    { x: 1, dx: -62, y: 0.56, height: 0.27, angle: -0.08, mirror: false, start: 0.3 },
-    { x: 1, dx: -118, y: 0.82, height: 0.27, angle: 0.06, mirror: true, start: 1.4 },
-    { x: 1, dx: -150, y: 1, dy: 10, height: 0.3, angle: -0.12, mirror: false, start: 2.3 },
+    { x: 1, dx: -62, y: 0.56, height: 0.27, angle: -0.08, mirror: false, start: 0 },
+    { x: 1, dx: -118, y: 0.82, height: 0.27, angle: 0.06, mirror: true, start: 0.35 },
+    { x: 1, dx: -150, y: 1, dy: 10, height: 0.3, angle: -0.12, mirror: false, start: 0.7 },
     // clear of the social dock in the bottom-left corner
-    { x: 0, dx: 64, y: 1, dy: 10, height: 0.24, angle: 0.18, mirror: true, start: 3.1 },
+    { x: 0, dx: 64, y: 1, dy: 10, height: 0.24, angle: 0.18, mirror: true, start: 1.05 },
   ];
 
   function layout() {
@@ -103,106 +140,141 @@ function botanical(
     // Between phone and wide desktop the margins are narrow: shrink to fit.
     const fit = small ? 0.66 : w < 1100 ? 0.8 : 1;
     const spots = small ? [SPOTS[2], SPOTS[3]] : SPOTS;
+    // Whichever spots are kept, the first one starts at once.
+    const first = Math.min(...spots.map((p) => p.start));
     flowers = spots.map((p) => ({
       x: p.x * w + p.dx * fit,
       y: p.y * h + (p.dy ?? 0),
       angle: p.angle,
       height: p.height * h * fit,
       mirror: p.mirror,
-      start: p.start,
-      dur: 6.5,
+      start: p.start - first,
+      dur: 3.5,
       done: false,
+      sprigs: 0,
+      nextSprig: 0,
     }));
-    shoots = [];
-    grown = 0;
-    cap = small ? 120 : 360;
+    sprigs = [];
     pctx.clearRect(0, 0, paper.width, paper.height);
     dirty = true;
   }
 
-  /** A short shoot from a flower's base: grows once with it, then stops. */
-  function shootFrom(f: Flower) {
-    shoots.push({
-      x: f.x,
-      y: f.y,
-      dir: f.angle + (f.mirror ? -1 : 1) * rand(0.35, 0.7) - Math.PI / 2,
-      curl: rand(-0.03, 0.03),
-      width: rand(0.7, 1),
-      steps: 0,
-      maxSteps: Math.round(rand(28, 55)),
-      every: rand(0.09, 0.14),
-      wait: rand(0.5, 1.5),
+  /**
+   * A sprig from a finished flower's stem, drawn in the engraving's own hand:
+   * a smooth stalk curving out and up (like the leaves do) that ends in a
+   * closed, hatched bud. Same ink, opacity and softness as the flower.
+   */
+  function sprigFrom(f: Flower) {
+    const v = rand(0.22, 0.48); // share of the height, from the base up
+    const ux = Math.sin(f.angle);
+    const uy = -Math.cos(f.angle);
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const nx = -uy * side;
+    const ny = ux * side;
+    const len = f.height * rand(0.13, 0.2);
+    // Where the engraved stem actually is at that height (it curves a little)
+    const dh = f.height;
+    const dw = (dh * IMG_W) / IMG_H;
+    const row = Math.round(IMG_H * (1 - v));
+    const sx = stemColumn(row);
+    const lx = (sx / IMG_W - STEM_X) * dw * (f.mirror ? -1 : 1);
+    const ly = -v * dh;
+    const x0 = f.x + lx * Math.cos(f.angle) - ly * Math.sin(f.angle);
+    const y0 = f.y + lx * Math.sin(f.angle) + ly * Math.cos(f.angle);
+    sprigs.push({
+      x0,
+      y0,
+      x1: x0 + nx * len * 0.55 + ux * len * 0.15,
+      y1: y0 + ny * len * 0.55 + uy * len * 0.15,
+      x2: x0 + nx * len * 0.7 + ux * len * 0.75,
+      y2: y0 + ny * len * 0.7 + uy * len * 0.75,
+      bud: f.height * rand(0.06, 0.08),
+      width: Math.max(0.8, f.height * 0.0045),
+      t: 0,
+      dur: rand(3.5, 5),
     });
   }
 
-  function leaf(x: number, y: number, dir: number, side: number) {
-    const a = dir + side * rand(0.7, 1.2);
-    const len = rand(6, 13);
-    const tx = x + Math.cos(a) * len;
-    const ty = y + Math.sin(a) * len;
-    const n = len * 0.32;
-    const nx = -Math.sin(a) * n;
-    const ny = Math.cos(a) * n;
-    const mx = (x + tx) / 2;
-    const my = (y + ty) / 2;
-    pctx.beginPath();
-    pctx.moveTo(x, y);
-    pctx.quadraticCurveTo(mx + nx, my + ny, tx, ty);
-    pctx.quadraticCurveTo(mx - nx, my - ny, x, y);
-    pctx.stroke();
+  /** Point and tangent on the stalk at share `u`. */
+  function onStalk(s: Sprig, u: number) {
+    const a = 1 - u;
+    return {
+      x: a * a * s.x0 + 2 * a * u * s.x1 + u * u * s.x2,
+      y: a * a * s.y0 + 2 * a * u * s.y1 + u * u * s.y2,
+      dir: Math.atan2(
+        2 * a * (s.y1 - s.y0) + 2 * u * (s.y2 - s.y1),
+        2 * a * (s.x1 - s.x0) + 2 * u * (s.x2 - s.x1),
+      ),
+    };
   }
 
-  /** Advance one shoot by one step, drawing onto the paper. */
-  function step(s: Shoot): boolean {
-    const { w, h } = size();
-    const box = contentBox(w);
-    s.dir += s.curl + rand(-0.22, 0.22);
-    const len = rand(3, 6);
-    const nx = s.x + Math.cos(s.dir) * len;
-    const ny = s.y + Math.sin(s.dir) * len;
+  /** Draw a sprig to `target` at growth share `p` (stalk first, then the bud swells). */
+  function drawSprig(target: CanvasRenderingContext2D, s: Sprig, p: number) {
+    const reach = Math.min(1, p / 0.7);
+    target.save();
+    target.globalAlpha *= flowerAlpha;
+    target.filter = "blur(0.5px)";
+    target.strokeStyle = `rgb(${ink})`;
+    target.lineCap = "round";
+    target.lineJoin = "round";
 
-    pctx.strokeStyle = `rgba(${ink},${lineAlpha})`;
-    pctx.lineWidth = s.width;
-    pctx.lineCap = "round";
-    pctx.beginPath();
-    pctx.moveTo(s.x, s.y);
-    pctx.lineTo(nx, ny);
-    pctx.stroke();
-
-    s.x = nx;
-    s.y = ny;
-    s.steps++;
-    s.width = Math.max(0.35, s.width * 0.994);
-    grown++;
-
-    if (s.steps > 6 && Math.random() < 0.07) {
-      pctx.lineWidth = 0.6;
-      leaf(s.x, s.y, s.dir, Math.random() < 0.5 ? -1 : 1);
-    }
-    if (s.steps > 10 && Math.random() < 0.035 && grown < cap) {
-      shoots.push({
-        ...s,
-        dir: s.dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.45, 0.9),
-        curl: -s.curl + rand(-0.02, 0.02),
-        width: s.width * 0.8,
-        steps: 0,
-        maxSteps: Math.round(s.maxSteps * rand(0.3, 0.6)),
-        wait: rand(0.2, 0.8),
-      });
+    // Stalk, tapering a little towards the bud
+    const n = 24;
+    let prev = onStalk(s, 0);
+    for (let k = 1; k <= n * reach; k++) {
+      const q = onStalk(s, k / n);
+      target.lineWidth = s.width * (1 - (k / n) * 0.35);
+      target.beginPath();
+      target.moveTo(prev.x, prev.y);
+      target.lineTo(q.x, q.y);
+      target.stroke();
+      prev = q;
     }
 
-    const out = s.x < -40 || s.x > w + 40 || s.y < -40 || s.y > h + 40;
-    const inContent = box && s.x > box.left && s.x < box.right;
-    const dies = out || s.steps >= s.maxSteps || (inContent && Math.random() < 0.12);
-    if (dies && !out && Math.random() < 0.5) {
-      // a small bud at the tip
-      pctx.fillStyle = `rgba(${ink},${lineAlpha * 1.3})`;
-      pctx.beginPath();
-      pctx.arc(s.x, s.y, rand(1, 1.7), 0, Math.PI * 2);
-      pctx.fill();
+    if (p > 0.6) {
+      const k = ease(Math.min(1, (p - 0.6) / 0.4));
+      const tip = onStalk(s, 1);
+      engravedBud(target, tip.x, tip.y, tip.dir, s.bud * (0.35 + 0.65 * k));
     }
-    return !dies;
+    target.restore();
   }
+
+  /** A closed bud in outline with fine hatching and two sepals, along `dir`. */
+  function engravedBud(g: CanvasRenderingContext2D, x: number, y: number, dir: number, len: number) {
+    const wid = len * 0.36;
+    const lw = Math.max(0.45, len * 0.05);
+    g.save();
+    g.translate(x, y);
+    g.rotate(dir);
+    // body
+    g.lineWidth = lw * 1.3;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(len * 0.15, -wid * 1.25, len * 0.8, -wid * 0.75, len, 0);
+    g.bezierCurveTo(len * 0.8, wid * 0.75, len * 0.15, wid * 1.25, 0, 0);
+    g.stroke();
+    // hatching: fine lines following the form from the base towards the tip
+    g.lineWidth = lw * 0.7;
+    for (const o of [-0.55, -0.2, 0.2, 0.55]) {
+      g.beginPath();
+      g.moveTo(len * 0.12, o * wid * 0.5);
+      g.quadraticCurveTo(len * 0.45, o * wid * 1.05, len * (0.78 - Math.abs(o) * 0.25), o * wid * 0.35);
+      g.stroke();
+    }
+    // sepals cupping the base
+    g.lineWidth = lw;
+    for (const sgn of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(-len * 0.04, 0);
+      g.quadraticCurveTo(len * 0.12, sgn * wid * 1.25, len * 0.42, sgn * wid * 0.62);
+      g.quadraticCurveTo(len * 0.18, sgn * wid * 0.55, -len * 0.04, 0);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+
+
 
   /** Draw a flower to `target`, revealed from the stem up to share `p`. */
   function drawFlower(target: CanvasRenderingContext2D, f: Flower, p: number) {
@@ -236,7 +308,9 @@ function botanical(
     target.translate(f.x, f.y);
     target.rotate(f.angle);
     target.scale(f.mirror ? -1 : 1, 1);
-    target.globalAlpha = flowerAlpha;
+    // Multiply, not replace: on the screen canvas globalAlpha already holds
+    // the page level, so a growing flower is drawn as faint as it will stay.
+    target.globalAlpha *= flowerAlpha;
     target.filter = "blur(0.5px)";
     target.drawImage(src, -STEM_X * dw, -dh, dw, dh);
     target.restore();
@@ -255,14 +329,13 @@ function botanical(
       drawFlower(pctx, f, 1);
       f.done = true;
     }
-    for (const f of flowers) shootFrom(f);
-    let guard = 0;
-    while (shoots.length && guard++ < 2000) {
-      const next: Shoot[] = [];
-      for (let k = 0; k < shoots.length; k++) if (step(shoots[k])) next.push(shoots[k]);
-      shoots = next;
+    // The rest state: each flower with its sprigs already budded.
+    for (const f of flowers) {
+      f.sprigs = SPRIGS_PER_FLOWER;
+      for (let k = 0; k < SPRIGS_PER_FLOWER; k++) sprigFrom(f);
     }
-    shoots = [];
+    for (const sp of sprigs) drawSprig(pctx, sp, 1);
+    sprigs = [];
     dirty = true;
     paint([]);
   }
@@ -273,24 +346,30 @@ function botanical(
     ctx.globalAlpha = shown;
     ctx.drawImage(paper, 0, 0, w, h);
     for (const a of active) drawFlower(ctx, a.f, a.p);
+    for (const sp of sprigs) drawSprig(ctx, sp, ease(Math.min(1, sp.t / sp.dur)));
     ctx.globalAlpha = 1;
   }
 
-  // Tint the engraving once to the theme's ink.
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement("canvas");
-    c.width = IMG_W;
-    c.height = IMG_H;
-    const g = c.getContext("2d")!;
-    g.drawImage(img, 0, 0, IMG_W, IMG_H);
-    g.globalCompositeOperation = "source-in";
-    g.fillStyle = `rgb(${ink})`;
-    g.fillRect(0, 0, IMG_W, IMG_H);
-    sprite = c;
-    if (settleWhenReady) settleNow();
-  };
-  img.src = SRC;
+  // Tint the engraving once per theme ink. Cached across pages, so a new
+  // page's flowers start growing on the very first frame.
+  const cached = spriteCache.get(ink);
+  if (cached) {
+    sprite = cached;
+  } else {
+    loadEngraving().then((img) => {
+      const c = document.createElement("canvas");
+      c.width = IMG_W;
+      c.height = IMG_H;
+      const g = c.getContext("2d")!;
+      g.drawImage(img, 0, 0, IMG_W, IMG_H);
+      g.globalCompositeOperation = "source-in";
+      g.fillStyle = `rgb(${ink})`;
+      g.fillRect(0, 0, IMG_W, IMG_H);
+      spriteCache.set(ink, c);
+      sprite = c;
+      if (settleWhenReady) settleNow();
+    });
+  }
 
   return {
     resize(w, h) {
@@ -329,15 +408,21 @@ function botanical(
       const active: { f: Flower; p: number }[] = [];
       if (sprite) {
         for (const f of flowers) {
-          if (f.done || t < f.start) continue;
-          if (!f.sprouted) {
-            f.sprouted = true;
-            shootFrom(f);
+          if (f.done) {
+            // After the bloom: a few sprigs, one every several seconds.
+            if (f.sprigs < SPRIGS_PER_FLOWER && t >= f.nextSprig) {
+              sprigFrom(f);
+              f.sprigs++;
+              f.nextSprig = t + rand(5, 10);
+            }
+            continue;
           }
+          if (t < f.start) continue;
           const p = ease(Math.min(1, (t - f.start) / f.dur));
           if (p >= 1) {
             drawFlower(pctx, f, 1);
             f.done = true;
+            f.nextSprig = t + rand(1.5, 3.5);
             dirty = true;
           } else {
             active.push({ f, p });
@@ -345,21 +430,18 @@ function botanical(
         }
       }
 
-      // Shoots
-      // Index loop: forks pushed by step() join this same pass.
-      const next: Shoot[] = [];
-      for (let i = 0; i < shoots.length; i++) {
-        const s = shoots[i];
-        s.wait -= dt;
-        let alive = true;
-        while (alive && s.wait <= 0) {
-          alive = step(s);
-          s.wait += s.every;
-          dirty = true;
+      // Sprigs: grow on screen, then settle onto the paper
+      if (sprigs.length) {
+        const growing: Sprig[] = [];
+        for (const sp of sprigs) {
+          sp.t += dt;
+          if (sp.t >= sp.dur) drawSprig(pctx, sp, 1);
+          else growing.push(sp);
         }
-        if (alive) next.push(s);
+        sprigs = growing;
+        dirty = true;
       }
-      shoots = next;
+
 
       if (dirty || active.length) {
         paint(active);

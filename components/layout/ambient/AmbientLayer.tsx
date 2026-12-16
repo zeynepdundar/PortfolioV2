@@ -9,12 +9,12 @@ import BotanicalField from "./BotanicalField";
 const SUBPAGE_INTENSITY = 0.6;
 
 // Flowers step back where the page's own pictures carry the character:
-// relative to home (about 18% ink), Contact ~15%, About ~9%, Projects ~7%.
+// relative to home (about 18% ink), Contact ~15%, About ~11%, Projects ~10%.
 const FLOWER_LEVEL: Record<string, number> = {
   "/": 1,
   "/contact": 0.83,
-  "/about": 0.5,
-  "/projects": 0.39,
+  "/about": 0.6,
+  "/projects": 0.55,
 };
 const FLOWER_DEFAULT = 0.5;
 
@@ -32,7 +32,9 @@ export default function AmbientLayer() {
   return (
     <>
       <Veil intensity={intensity} />
-      <BotanicalField intensity={flowers} />
+      {/* Keyed by page: each navigation clears the canvas and the flowers
+          grow in again alongside the page's content. */}
+      <BotanicalField key={path} intensity={flowers} />
     </>
   );
 }
