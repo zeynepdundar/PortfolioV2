@@ -16,6 +16,8 @@ type PhotoGalleryProps = {
  * A loose row of small paper prints, in the same hand as the hero's profile
  * photo: off-cream border with a faint edge line (so it reads on the page's
  * paper), square-ish corners, a light shadow and a slight, uneven tilt.
+ * On phones the five prints sit in two rows (three, then two) so each one
+ * is big enough to see; from sm up they share one row.
  */
 export default function PhotoGallery({
   photos,
@@ -23,12 +25,12 @@ export default function PhotoGallery({
 }: PhotoGalleryProps) {
   return (
     <ul
-      className={`flex list-none items-end gap-3 overflow-visible px-1 py-4 sm:gap-5 ${className}`}
+      className={`flex list-none flex-wrap items-end justify-center gap-x-4 gap-y-6 overflow-visible px-1 py-4 sm:flex-nowrap sm:justify-start sm:gap-5 ${className}`}
     >
       {photos.map((photo, index) => (
         <li
           key={index}
-          className="relative min-w-0 max-w-[140px] flex-1"
+          className="relative min-w-0 max-w-[140px] basis-[28%] sm:flex-1 sm:basis-0"
           style={{
             transform: `rotate(${photo.rotate || "0deg"}) translateY(${photo.y || "0px"})`,
           }}
@@ -40,7 +42,7 @@ export default function PhotoGallery({
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="140px"
+                sizes="(max-width: 640px) 30vw, 140px"
                 className="object-cover"
               />
             </div>
