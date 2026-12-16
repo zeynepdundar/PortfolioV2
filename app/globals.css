@@ -119,27 +119,6 @@ body {
   z-index: 1;
 }
 
-/* Ambient colour orbs (Sketch-inspired) are rendered by <Background />,
-   a fixed layer behind all content. These keyframes drive their slow drift. */
-@keyframes orb-float-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6%, -5%, 0) scale(1.12); }
-}
-
-@keyframes orb-float-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
-  50% { transform: translate3d(-6%, 5%, 0) scale(1); }
-}
-
-@keyframes orb-float-c {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(4%, 7%, 0) scale(1.1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-orb] { animation: none !important; }
-}
-
 /* Circular reveal for theme switching (View Transitions API).
    Disable the default cross-fade and let the incoming theme clip in on top. */
 ::view-transition-old(root),

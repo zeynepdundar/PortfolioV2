@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
+
+export type Palette = { dark: boolean };
+
+export type Scene = {
+  resize?: (w: number, h: number) => void;
+  frame: (dt: number, t: number) => void;
+  destroy?: () => void;
+};
+
+/** Values the page can change while a scene runs, without restarting it. */
+export type Live = { intensity: number };
+
+type Setup = (
+  ctx: CanvasRenderingContext2D,
+  palette: Palette,
+  size: () => { w: number; h: number },
+  live: Live,
+) => Scene;
+
+function paletteFor(dark: boolean): Palette {
+  return { dark };
+}
+
+/**
+ * Shared canvas plumbing for the ambient background variants: DPR-aware
+ * sizing, a requestAnimationFrame loop with clamped dt, pausing while the tab
+ * is hidden, and no animation at all under prefers-reduced-motion.
+ */
+export function useCanvasLoop(setup: Setup, intensity = 1) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const live = useRef<Live>({ intensity });
+
+  useEffect(() => {
+    live.current.intensity = intensity;
+  }, [intensity]);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    const scene = setup(ctx, paletteFor(resolvedTheme === "dark"), () => ({ w, h }), live.current);
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scene.resize?.(w, h);
+    };
+
+    let raf = 0;
+    let last = performance.now();
+    let t = 0;
+    const loop = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      t += dt;
+      scene.frame(dt, t);
+      raf = requestAnimationFrame(loop);
+    };
+    const onVisibility = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    resize();
+    raf = requestAnimationFrame(loop);
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
+      scene.destroy?.();
+    };
+    // `setup` is a module-level function per variant, so it never changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolvedTheme]);
+
+  return canvasRef;
+}
