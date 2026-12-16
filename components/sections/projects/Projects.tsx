@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -298,6 +299,10 @@ const FEATURE_ICONS: Record<ProjectFeatureIcon, LucideIcon> = {
   globe: Globe,
 };
 
+/** A clickable project visual: lifts a little on hover, like a print picked up. */
+const VISUAL_LINK =
+  "block cursor-pointer transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1";
+
 function FeaturedRow({ project, index }: { project: Project; index: number }) {
   const mediaLeft = index % 2 === 1;
   const [galleryOpen, setGalleryOpen] = useState(false);
@@ -319,8 +324,26 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
         mediaLeft ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"
       }`}
     >
+      {/* The visual opens the case study (or the screenshots) too: it is what people click first.
+          Kept out of the tab order and from screen readers; the title and the text link carry it. */}
       <div className={mediaLeft ? "lg:order-1" : "lg:order-2"}>
-        <ProjectVisual project={project} priority={index === 0} />
+        {caseStudy ? (
+          <Link href={caseStudy.href} tabIndex={-1} aria-hidden className={VISUAL_LINK}>
+            <ProjectVisual project={project} priority={index === 0} />
+          </Link>
+        ) : project.screens?.length ? (
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            onClick={() => setGalleryOpen(true)}
+            className={`w-full text-left ${VISUAL_LINK}`}
+          >
+            <ProjectVisual project={project} priority={index === 0} />
+          </button>
+        ) : (
+          <ProjectVisual project={project} priority={index === 0} />
+        )}
       </div>
 
       <div className={mediaLeft ? "lg:order-2" : "lg:order-1"}>
@@ -331,10 +354,14 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
             </p>
           )}
 
-          <h3
-            className="mt-2 font-serif text-title text-foreground"
-          >
-            {project.title}
+          <h3 className="mt-2 font-serif text-title text-foreground">
+            {caseStudy ? (
+              <Link href={caseStudy.href} className="transition-colors duration-300 hover:text-accent">
+                {project.title}
+              </Link>
+            ) : (
+              project.title
+            )}
           </h3>
 
           {project.subtitle && (
