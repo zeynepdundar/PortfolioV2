@@ -246,7 +246,7 @@ function ProjectVisualInner({
         ) : mark ? (
           <div className={`text-foreground/85 ${markSize}`}>{mark}</div>
         ) : (
-          <span className="text-3xl tracking-tight text-foreground/90 sm:text-4xl">
+          <span className="text-title text-foreground/90">
             {brand?.wordmark ?? project.title}
           </span>
         )}
@@ -326,14 +326,13 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
       <div className={mediaLeft ? "lg:order-2" : "lg:order-1"}>
         <header>
           {project.eyebrow && (
-            <p className="text-xs font-normal tracking-[0.1em] text-foreground/70">
+            <p className="text-label font-normal tracking-[0.1em] text-foreground/70">
               {project.eyebrow}
             </p>
           )}
 
           <h3
-            className="mt-2 text-[1.75rem] leading-[1.15] tracking-tight text-foreground sm:text-[2rem]"
-            style={{ fontFamily: "var(--font-serif)" }}
+            className="mt-2 font-serif text-title text-foreground"
           >
             {project.title}
           </h3>
@@ -370,7 +369,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
         ) : null}
 
         {project.tags?.length ? (
-          <p className="mt-5 text-[13px] leading-6 text-foreground/70 sm:text-sm">
+          <p className="mt-5 text-small text-foreground/70">
             {project.tags.join(" · ")}
           </p>
         ) : null}
@@ -465,7 +464,7 @@ function ExperimentItem({ project }: { project: Project }) {
         </div>
       </div>
       <h4
-        className="mt-4 text-lg font-medium leading-snug text-foreground/90 group-hover:text-foreground"
+        className="mt-4 text-name font-medium text-foreground/90 group-hover:text-foreground"
       >
         {project.title}
       </h4>

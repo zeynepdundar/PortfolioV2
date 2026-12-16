@@ -25,7 +25,7 @@ export default function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="text-sm font-medium text-foreground/60 transition-colors duration-300 hover:text-accent"
+      className="text-small font-medium text-foreground/60 transition-colors duration-300 hover:text-accent"
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>

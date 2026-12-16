@@ -21,9 +21,9 @@ export default function Contact() {
           <p className="text-meta">Open to frontend &amp; full-stack roles</p>
 
           {/* Same voice as the hero: sans heading, serif italic for the emphasis */}
-          <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">
+          <h1 className="mt-6 text-display font-medium text-foreground">
             I&apos;d love to{" "}
-            <span className="whitespace-nowrap font-[family-name:var(--font-serif)] font-normal italic">hear from you.</span>
+            <span className="whitespace-nowrap font-serif font-normal italic">hear from you.</span>
           </h1>
 
           <div className="mt-8 max-w-2xl space-y-4">
@@ -41,7 +41,7 @@ export default function Contact() {
           <div className="mt-12 flex flex-wrap items-baseline gap-x-5 gap-y-2">
             <a
               href={`mailto:${EMAIL}`}
-              className="relative isolate inline-block font-[family-name:var(--font-serif)] text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight text-foreground transition-colors duration-300 hover:text-accent"
+              className="relative isolate inline-block font-serif text-title text-foreground transition-colors duration-300 hover:text-accent"
             >
               {EMAIL}
               <PencilLine

@@ -21,9 +21,9 @@ export default function Intro() {
               Zeynep Dündar · Software Engineer
             </p>
 
-            <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">              Building software
+            <h1 className="mt-6 text-display font-medium text-foreground">              Building software
               <br />
-              <span className="relative isolate inline-block font-[family-name:var(--font-serif)] font-normal italic">
+              <span className="relative isolate inline-block font-serif font-normal italic">
                 people use
                 {/* Pencil underline: the site's signature mark (also under the active nav link) */}
                 <PencilLine
@@ -51,7 +51,7 @@ export default function Intro() {
               {/* Secondary action as an editorial text link (same style as "View my resume") */}
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-1.5 self-start border-b border-accent pb-1 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent sm:self-auto"
+                className="group inline-flex items-center gap-1.5 self-start border-b border-accent pb-1 text-small font-medium text-foreground transition-colors duration-300 hover:text-accent sm:self-auto"
               >
                 Get in touch
                 <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.75} />
@@ -73,7 +73,7 @@ export default function Intro() {
 
             {/* Mobile: small handwritten caption under the photo (side note shows from sm up) */}
             <p
-              className={`${handwriting.className} absolute -bottom-8 right-0 whitespace-nowrap text-lg text-foreground/70 sm:hidden`}
+              className={`${handwriting.className} absolute -bottom-8 right-0 whitespace-nowrap text-[1.125rem] text-foreground/70 sm:hidden`}
             >
               Hi, I&apos;m Zeynep
             </p>

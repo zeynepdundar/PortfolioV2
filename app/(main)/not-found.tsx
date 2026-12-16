@@ -21,9 +21,9 @@ export default function NotFound() {
           <p className="text-meta">404 · Page not found</p>
 
           {/* Same voice as the hero and Contact: sans heading, serif italic emphasis */}
-          <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">
+          <h1 className="mt-6 text-display font-medium text-foreground">
             Nothing has{" "}
-            <span className="whitespace-nowrap font-[family-name:var(--font-serif)] font-normal italic">grown here yet.</span>
+            <span className="whitespace-nowrap font-serif font-normal italic">grown here yet.</span>
           </h1>
 
           <p className="mt-8 max-w-2xl text-body-lg text-foreground/80">

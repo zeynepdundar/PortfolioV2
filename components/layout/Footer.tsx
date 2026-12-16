@@ -10,7 +10,7 @@ const ELSEWHERE = [
 export default function Footer() {
   return (
     <footer className="mt-24">
-      <div className="mx-auto max-w-6xl px-6 flex flex-col items-center gap-4 text-sm text-muted">
+      <div className="mx-auto max-w-6xl px-6 flex flex-col items-center gap-4 text-small text-muted">
         {/* Colophon links: where else to find me (replaces the old floating side rail) */}
         <nav aria-label="Elsewhere" className="flex items-center gap-3 text-foreground/70">
           {ELSEWHERE.map(({ href, label }, i) => (

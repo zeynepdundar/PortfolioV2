@@ -54,7 +54,7 @@ export default function About() {
               <div className="mt-6 space-y-6">
                 {coreTechnologies.map((group) => (
                   <div key={group.label}>
-                    <p className="text-xs font-medium text-foreground/70">{group.label}</p>
+                    <p className="text-label font-medium text-foreground/70">{group.label}</p>
                     <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3 text-body text-foreground/80">
                       {group.items.map((tech) => (
                         <li key={tech}>{tech}</li>
@@ -69,7 +69,7 @@ export default function About() {
                   href="/docs/cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border-b border-accent pb-1 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent"
+                  className="inline-flex items-center gap-1.5 border-b border-accent pb-1 text-small font-medium text-foreground transition-colors duration-300 hover:text-accent"
                 >
                   View my resume
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />

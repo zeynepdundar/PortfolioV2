@@ -23,7 +23,7 @@ export default function SideNav() {
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`relative py-1.5 text-sm font-medium transition-colors duration-300 ${
+            className={`relative py-1.5 text-small font-medium transition-colors duration-300 ${
               isActive ? "text-foreground" : "text-foreground/70 hover:text-accent"
             }`}
           >

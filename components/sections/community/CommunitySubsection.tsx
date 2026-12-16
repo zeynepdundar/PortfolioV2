@@ -79,11 +79,11 @@ export function CommunitySubsection() {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
               <div>
                 <h3
-                  className="text-lg font-medium leading-snug text-foreground transition-colors duration-200 group-hover:text-accent"
+                  className="text-name font-medium text-foreground transition-colors duration-200 group-hover:text-accent"
                 >
                   {row.title}
                 </h3>
-                {row.category && <p className="mt-1 text-sm text-foreground/70">{row.category}</p>}
+                {row.category && <p className="mt-1 text-small text-foreground/70">{row.category}</p>}
               </div>
               <ChevronDown
                 aria-hidden

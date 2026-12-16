@@ -71,7 +71,7 @@ export function ProjectGallery({
           onClick={close}
         >
           <div className="flex items-center justify-between px-4 py-4 text-white/80 sm:px-8">
-            <p className="text-sm">
+            <p className="text-small">
               {title}
               <span className="ml-3 text-white/45">
                 {index + 1} / {screens.length}
@@ -129,7 +129,7 @@ export function ProjectGallery({
             )}
           </div>
 
-          <p className="px-6 pb-8 pt-4 text-center text-sm text-white/70">{screen.caption}</p>
+          <p className="px-6 pb-8 pt-4 text-center text-small text-white/70">{screen.caption}</p>
         </motion.div>
       )}
     </AnimatePresence>,

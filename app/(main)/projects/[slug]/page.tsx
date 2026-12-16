@@ -52,7 +52,7 @@ export default async function ProjectDetailsPage({
           {/* Back */}
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground"
+            className="group inline-flex items-center gap-2 text-small font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground"
           >
             <span className="transition-transform duration-300 group-hover:-translate-x-0.5">
               ←
@@ -66,18 +66,17 @@ export default async function ProjectDetailsPage({
               <p className="text-meta normal-case">{project.eyebrow}</p>
             )}
             <h1
-              className="mt-3 text-4xl tracking-tight text-foreground/90 sm:text-5xl"
-              style={{ fontFamily: "var(--font-serif)" }}
+              className="mt-3 font-serif text-title-lg text-foreground/90"
             >
               {project.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/80">
+            <p className="mt-4 text-body-lg text-foreground/80">
               {details?.headline ?? project.summary[0]}
             </p>
 
             {/* Tech + links */}
             {project.tech?.length ? (
-              <p className="mt-6 text-sm text-foreground/70">
+              <p className="mt-6 text-small text-foreground/70">
                 {project.tech.join("  ·  ")}
               </p>
             ) : null}
@@ -91,7 +90,7 @@ export default async function ProjectDetailsPage({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full border border-border/50 px-4 py-2 text-sm font-medium text-foreground/70 transition-colors duration-300 hover:border-foreground/40 hover:text-foreground"
+                    className="group inline-flex items-center gap-2 rounded-full border border-border/50 px-4 py-2 text-small font-medium text-foreground/70 transition-colors duration-300 hover:border-foreground/40 hover:text-foreground"
                   >
                     {link.icon && <ProjectLinkIcon name={link.icon} />}
                     {link.label}
@@ -118,7 +117,7 @@ export default async function ProjectDetailsPage({
                   />
                 </div>
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">App demo</p>
+              <p className="mt-4 text-label text-muted-foreground">App demo</p>
             </div>
           )}
 
@@ -140,7 +139,7 @@ export default async function ProjectDetailsPage({
                         />
                       </div>
                     </div>
-                    <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    <figcaption className="mt-3 text-label text-muted-foreground">
                       {screen.caption}
                     </figcaption>
                   </figure>
@@ -167,7 +166,7 @@ export default async function ProjectDetailsPage({
                         />
                       </div>
                     </div>
-                    <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    <figcaption className="mt-3 text-label text-muted-foreground">
                       {screen.caption}
                     </figcaption>
                   </figure>
@@ -217,7 +216,7 @@ export default async function ProjectDetailsPage({
           <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr]">
             <div className="space-y-6">
               <p className="text-meta">Overview</p>
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/80">
+              <div className="space-y-5 text-body-lg text-foreground/80">
                 {(details?.overview ?? project.summary).map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -228,7 +227,7 @@ export default async function ProjectDetailsPage({
               {details?.highlights?.length ? (
                 <div className="space-y-4">
                   <h3 className="text-meta">Highlights</h3>
-                  <ul className="space-y-3 text-base text-foreground/80">
+                  <ul className="space-y-3 text-body text-foreground/80">
                     {details.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span
@@ -245,7 +244,7 @@ export default async function ProjectDetailsPage({
               {details?.scope?.length ? (
                 <div className="space-y-4">
                   <h3 className="text-meta">My role &amp; scope</h3>
-                  <ul className="space-y-3 text-base text-foreground/80">
+                  <ul className="space-y-3 text-body text-foreground/80">
                     {details.scope.map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span
@@ -270,14 +269,13 @@ export default async function ProjectDetailsPage({
             <div className="max-w-3xl">
               <p className="text-meta">Engineering</p>
               <h2
-                className="mt-3 text-3xl tracking-tight text-foreground/90 sm:text-4xl"
-                style={{ fontFamily: "var(--font-serif)" }}
+                className="mt-3 font-serif text-title text-foreground/90"
               >
                 {details.deepDive.title}
               </h2>
 
               <h3 className="text-meta mt-12">The problem</h3>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/80">
+              <div className="mt-4 space-y-4 text-body-lg text-foreground/80">
                 {details.deepDive.problem.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -287,17 +285,17 @@ export default async function ProjectDetailsPage({
               <ol className="mt-4 space-y-5">
                 {details.deepDive.options.map((option, i) => (
                   <li key={option.name} className="flex gap-4">
-                    <span className="mt-0.5 text-sm tabular-nums text-foreground/70">{i + 1}</span>
+                    <span className="mt-0.5 text-small tabular-nums text-foreground/70">{i + 1}</span>
                     <div>
                       <p className="font-medium text-foreground/85">{option.name}</p>
-                      <p className="mt-1 text-base leading-relaxed text-foreground/65">{option.verdict}</p>
+                      <p className="mt-1 text-body text-foreground/65">{option.verdict}</p>
                     </div>
                   </li>
                 ))}
               </ol>
 
               <h3 className="text-meta mt-12">What I built</h3>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-foreground/80">
+              <div className="mt-4 space-y-4 text-body-lg text-foreground/80">
                 {details.deepDive.decision.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -308,13 +306,13 @@ export default async function ProjectDetailsPage({
                 {details.deepDive.results.map((metric) => (
                   <div key={metric.label}>
                     <dt className="sr-only">{metric.label}</dt>
-                    <dd className="text-3xl tracking-tight text-foreground/90">{metric.value}</dd>
-                    <dd className="mt-1 text-sm leading-snug text-foreground/70">{metric.label}</dd>
+                    <dd className="text-title text-foreground/90">{metric.value}</dd>
+                    <dd className="mt-1 text-small text-foreground/70">{metric.label}</dd>
                   </div>
                 ))}
               </dl>
               {details.deepDive.resultsNote && (
-                <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-6 text-label text-muted-foreground">
                   {details.deepDive.resultsNote}
                 </p>
               )}

@@ -39,49 +39,28 @@
        display face and gets dense in small repeated rows.
      - Names inside lists (company tabs, community rows, experiment cards):
        Satoshi medium.
-     - Labels (EXPERIENCE, STAY IN TOUCH, Tech stack…): .text-meta or small
-       Satoshi.
+     - Labels (EXPERIENCE, STAY IN TOUCH, Tech stack…): text-meta or
+       text-label.
      - Everything else: Satoshi.
      - Satoshi weights: 400 for text, 500 for emphasis. No other weight
        is loaded, so light, semibold and bold would only be faked.
-     Use this variable for every serif. It also overrides Tailwind's own
-     --font-serif, so the font-serif utility gets this face too instead of
-     the system serif (New York on Apple devices). */
-  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman",
-    serif;
+     Sizes, fonts and the rest of this rule live in the @theme below, so
+     they are ordinary Tailwind utilities (text-body, font-serif …). */
 }
 
-@layer utilities {
-  .text-display {
-    @apply text-3xl sm:text-4xl font-normal tracking-tight leading-tight;
-  }
+/* Uppercase labels: EXPERIENCE, STAY IN TOUCH … */
+@utility text-meta {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
+}
 
-  /* Section titles (h2) */
-  .text-heading {
-    @apply text-2xl sm:text-3xl font-normal tracking-tight leading-snug;
-  }
-
-  /* Card / item titles (h3) */
-  .text-title {
-    @apply text-xl sm:text-2xl font-normal tracking-tight leading-snug;
-  }
-
-  .text-body-lg {
-    @apply text-base sm:text-lg font-normal leading-relaxed;
-  }
-
-  .text-body {
-    @apply text-sm sm:text-base font-normal leading-relaxed;
-  }
-
-  .text-meta {
-    @apply text-xs tracking-[0.2em] uppercase font-medium text-muted-foreground;
-  }
-
-  /* Inline text links (Company website ↗, Live app ↗ …) */
-  .text-link {
-    @apply inline-flex items-center gap-1.5 text-sm font-medium text-foreground/70 transition-colors duration-300 hover:text-accent;
-  }
+/* Inline text links (Company website ↗, Live app ↗ …) */
+@utility text-link {
+  @apply inline-flex items-center gap-1.5 text-small font-medium text-foreground/70 transition-colors duration-300 hover:text-accent;
 }
 
 /* Dark theme */
@@ -115,6 +94,53 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+
+  /* Fonts: font-sans is Satoshi, font-serif is Instrument Serif. */
+  --font-sans: var(--font-satoshi), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman",
+    serif;
+}
+
+/* The type scale: the only text sizes on the site. Tailwind's own sizes
+   (text-sm, text-xl …) are switched off so nothing drifts outside it.
+   Sizes grow smoothly between a ~400px phone and a ~1024px screen. */
+@theme {
+  --text-*: initial;
+
+  /* Voice headings: the hero, Contact, 404 (Satoshi medium + serif italic) */
+  --text-display: clamp(2.25rem, 4vw, 4rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.035em;
+
+  /* Serif titles: a case study's name */
+  --text-title-lg: clamp(2.25rem, 1.77rem + 1.92vw, 3rem);
+  --text-title-lg--line-height: 1.1;
+  --text-title-lg--letter-spacing: -0.025em;
+
+  /* Serif titles: sections, project names, the Contact email */
+  --text-title: clamp(1.875rem, 1.635rem + 0.96vw, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.025em;
+
+  /* Names inside lists: companies, community rows, experiments */
+  --text-name: clamp(1.125rem, 1.045rem + 0.32vw, 1.25rem);
+  --text-name--line-height: 1.375;
+
+  /* Lead paragraphs */
+  --text-body-lg: clamp(1rem, 0.92rem + 0.32vw, 1.125rem);
+  --text-body-lg--line-height: 1.625;
+
+  --text-body: clamp(0.875rem, 0.795rem + 0.32vw, 1rem);
+  --text-body--line-height: 1.625;
+
+  /* Secondary text: dates, captions, nav, buttons, footer */
+  --text-small: clamp(0.8125rem, 0.772rem + 0.16vw, 0.875rem);
+  --text-small--line-height: 1.5;
+
+  /* Small labels and figure captions */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.5;
 }
 
 @media (max-width: 640px) {
@@ -127,8 +153,7 @@
 
 body {
   background: transparent;
-  font-family: var(--font-satoshi), system-ui, -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   color: var(--color-muted);
   letter-spacing: -0.01em;
   position: relative;
