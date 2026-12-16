@@ -2,7 +2,8 @@ import AmbientLayer from "./ambient/AmbientLayer";
 
 /**
  * Page background: the base page colour with a faint, slowly moving paper
- * surface (see ambient/Veil). Fixed behind all content, non-interactive.
+ * surface (ambient/Veil) and engraved flowers and shoots growing in from the
+ * edges (ambient/BotanicalField). Fixed behind all content, non-interactive.
  */
 export default function Background() {
   return (

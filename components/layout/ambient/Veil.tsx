@@ -28,9 +28,10 @@ function renderGrain(): HTMLCanvasElement {
 }
 
 function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: number; h: number }, live: Live): Scene {
-  const sand = pal.dark ? "140,118,92" : "222,203,176";
-  const cream = pal.dark ? "92,84,76" : "247,240,229";
-  const taupe = pal.dark ? "128,104,90" : "214,190,172";
+  // Greige rather than sand: blue kept close to red/green so it does not read yellow.
+  const sand = pal.dark ? "128,116,108" : "221,211,203";
+  const cream = pal.dark ? "88,84,82" : "246,242,239";
+  const taupe = pal.dark ? "122,106,102" : "212,198,192";
   // Just a hint of colour within the warm family: a dusty powder that
   // echoes the burgundy accent, and a breath of lavender at the bottom.
   const powder = pal.dark ? "130,96,104" : "234,202,208";
@@ -40,10 +41,10 @@ function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: numb
   // Wide, slow ribbons. Cream runs between the darker tones so they melt into
   // each other instead of meeting as stripes.
   const bands = [
-    { y: 0.1, amp: 0.08, len: 1.2, speed: 0.06, width: 240, rgb: sand, a: 0.7 },
-    { y: 0.22, amp: 0.07, len: 0.9, speed: -0.045, width: 170, rgb: cream, a: 0.7 },
-    { y: 0.32, amp: 0.1, len: 1.0, speed: 0.04, width: 250, rgb: taupe, a: 0.6 },
-    { y: 0.46, amp: 0.06, len: 1.5, speed: -0.05, width: 180, rgb: powder, a: 0.48 },
+    { y: 0.1, amp: 0.08, len: 1.2, speed: 0.06, width: 240, rgb: sand, a: 0.56 },
+    { y: 0.22, amp: 0.07, len: 0.9, speed: -0.045, width: 170, rgb: cream, a: 0.56 },
+    { y: 0.32, amp: 0.1, len: 1.0, speed: 0.04, width: 250, rgb: taupe, a: 0.48 },
+    { y: 0.46, amp: 0.06, len: 1.5, speed: -0.05, width: 180, rgb: powder, a: 0.4 },
   ];
   const grain = ctx.createPattern(renderGrain(), "repeat");
   // Eased copy of live.intensity, so moving between pages cross-fades.

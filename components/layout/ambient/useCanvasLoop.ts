@@ -8,6 +8,8 @@ export type Palette = { dark: boolean };
 export type Scene = {
   resize?: (w: number, h: number) => void;
   frame: (dt: number, t: number) => void;
+  /** Under reduced motion: draw the finished state once instead of animating. */
+  settle?: () => void;
   destroy?: () => void;
 };
 
@@ -26,9 +28,10 @@ function paletteFor(dark: boolean): Palette {
 }
 
 /**
- * Shared canvas plumbing for the ambient background variants: DPR-aware
+ * Shared canvas plumbing for the ambient background layers: DPR-aware
  * sizing, a requestAnimationFrame loop with clamped dt, pausing while the tab
- * is hidden, and no animation at all under prefers-reduced-motion.
+ * is hidden, and no animation under prefers-reduced-motion (a scene with
+ * settle() draws its finished state instead).
  */
 export function useCanvasLoop(setup: Setup, intensity = 1) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -42,7 +45,7 @@ export function useCanvasLoop(setup: Setup, intensity = 1) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -61,6 +64,18 @@ export function useCanvasLoop(setup: Setup, intensity = 1) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       scene.resize?.(w, h);
     };
+
+    if (reduced) {
+      // Scenes without a still state simply stay blank, as before.
+      if (!scene.settle) return () => scene.destroy?.();
+      resize();
+      scene.settle();
+      window.addEventListener("resize", resize);
+      return () => {
+        window.removeEventListener("resize", resize);
+        scene.destroy?.();
+      };
+    }
 
     let raf = 0;
     let last = performance.now();
