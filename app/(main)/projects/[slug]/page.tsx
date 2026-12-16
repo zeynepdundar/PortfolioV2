@@ -67,7 +67,7 @@ export default async function ProjectDetailsPage({
             )}
             <h1
               className="mt-3 text-4xl tracking-tight text-foreground/90 sm:text-5xl"
-              style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               {project.title}
             </h1>
@@ -271,7 +271,7 @@ export default async function ProjectDetailsPage({
               <p className="text-meta">Engineering</p>
               <h2
                 className="mt-3 text-3xl tracking-tight text-foreground/90 sm:text-4xl"
-                style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 {details.deepDive.title}
               </h2>

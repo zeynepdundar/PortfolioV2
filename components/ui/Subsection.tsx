@@ -11,7 +11,7 @@ export function Subsection({ label, description, children, className = "" }: Sub
     <div className={`mt-14 border-t border-foreground/10 pt-12 ${className}`.trim()}>
       <h2
         className="text-3xl tracking-tight text-foreground/90 sm:text-4xl"
-        style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+        style={{ fontFamily: "var(--font-serif)" }}
       >
         {label}
       </h2>

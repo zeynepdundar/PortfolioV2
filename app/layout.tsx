@@ -1,6 +1,7 @@
 // app/layout.tsx
 import "./globals.css";
 import localFont from "next/font/local";
+import { Instrument_Serif } from "next/font/google";
 import Providers from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -38,6 +39,14 @@ const satoshi = localFont({
   variable: "--font-satoshi",
 });
 
+// The site's one serif (see the type rule in globals.css).
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+});
+
 
 export default function RootLayout({
   children,
@@ -48,7 +57,7 @@ export default function RootLayout({
 
     <html
       lang="en"
-      className={`${satoshi.variable}`}
+      className={`${satoshi.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">

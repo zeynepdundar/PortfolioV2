@@ -333,7 +333,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
 
           <h3
             className="mt-2 text-[1.75rem] leading-[1.15] tracking-tight text-foreground sm:text-[2rem]"
-            style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             {project.title}
           </h3>
@@ -341,7 +341,6 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
           {project.subtitle && (
             <p
               className="text-body-lg mt-2 text-accent"
-              style={{ fontFamily: "var(--font-perfectly-nineties)" }}
             >
               {project.subtitle}
             </p>
@@ -466,8 +465,7 @@ function ExperimentItem({ project }: { project: Project }) {
         </div>
       </div>
       <h4
-        className="mt-4 text-[1.35rem] leading-tight tracking-tight text-foreground/90 group-hover:text-foreground"
-        style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+        className="mt-4 text-lg font-medium leading-snug text-foreground/90 group-hover:text-foreground"
       >
         {project.title}
       </h4>

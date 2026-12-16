@@ -118,8 +118,7 @@ function RolePanel({ exp }: { exp: Experience }) {
 
         <div className="min-w-0">
           <h3
-            className="text-[1.6rem] leading-tight tracking-tight text-foreground"
-            style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+            className="text-xl font-medium leading-snug text-foreground"
           >
             {exp.company}
           </h3>
@@ -181,8 +180,7 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
   return (
     <>
       <h3
-        className="text-[1.6rem] leading-tight tracking-tight text-foreground"
-        style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+        className="text-xl font-medium leading-snug text-foreground"
       >
         Early roles
       </h3>

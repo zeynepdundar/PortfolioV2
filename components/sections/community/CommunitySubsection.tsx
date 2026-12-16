@@ -79,8 +79,7 @@ export function CommunitySubsection() {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
               <div>
                 <h3
-                  className="text-[1.4rem] leading-tight tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent"
-                  style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+                  className="text-lg font-medium leading-snug text-foreground transition-colors duration-200 group-hover:text-accent"
                 >
                   {row.title}
                 </h3>

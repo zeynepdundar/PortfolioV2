@@ -23,7 +23,7 @@ export default function Intro() {
 
             <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">              Building software
               <br />
-              <span className="relative isolate inline-block font-[family-name:var(--font-perfectly-nineties)] font-normal italic">
+              <span className="relative isolate inline-block font-[family-name:var(--font-serif)] font-normal italic">
                 people use
                 {/* Pencil underline: the site's signature mark (also under the active nav link) */}
                 <PencilLine
