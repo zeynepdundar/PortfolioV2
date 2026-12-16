@@ -6,7 +6,10 @@ import Image from "next/image";
  */
 export default function ProfileFrame() {
   return (
-    <figure className="rounded-[6px] bg-[#ece3d6] p-[4.5%] shadow-[0_20px_40px_-28px_rgba(70,50,40,0.4)] dark:bg-[#2a2622] dark:shadow-[0_20px_40px_-26px_rgba(0,0,0,0.7)]">
+    <figure
+      // A slight tilt, like a print set down on the page; frame width unchanged.
+      className="-rotate-[1.5deg] rounded-[6px] bg-[#ece3d6] p-[4.5%] shadow-[0_12px_28px_-20px_rgba(70,50,40,0.28)] dark:bg-[#2a2622] dark:shadow-[0_12px_28px_-20px_rgba(0,0,0,0.55)]"
+    >
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px]">
         <Image
           src="/images/profile.png"

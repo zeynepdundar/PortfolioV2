@@ -11,7 +11,8 @@ const handwriting = Caveat({ subsets: ["latin"], weight: ["400"] });
 
 export default function Intro() {
   return (
-    <PageSection id="home">
+    <PageSection id="home" top="pt-33 sm:pt-[142px]">
+      {/* About 15% less space under the masthead than other pages, so the hero opens sooner */}
       <SectionContainer>
         {/* Mobile order: heading → photo → copy & actions. Desktop: text left, photo right. */}
         <div className="grid items-center gap-10 py-6 sm:py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16 lg:gap-y-0 lg:py-10">
@@ -61,7 +62,7 @@ export default function Intro() {
               <span className="text-meta">
                 Experience
               </span>
-              <span className="text-body text-foreground/75">
+              <span className="text-body text-foreground">
                 OraxAI · LINGA · Accenture · Renault Group
               </span>
             </div>
