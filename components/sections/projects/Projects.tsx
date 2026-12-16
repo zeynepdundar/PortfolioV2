@@ -473,7 +473,8 @@ export default function Projects() {
 
   return (
     <PageSection id="projects">
-      <div className="w-full overflow-hidden">
+      {/* Clip sideways only: tilted visuals may rise above their box and must not be cut flat */}
+      <div className="w-full overflow-x-clip">
         <SectionContainer>
           <SectionHeader
             title="Featured Work"

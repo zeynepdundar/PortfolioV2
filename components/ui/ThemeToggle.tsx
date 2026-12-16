@@ -87,8 +87,10 @@ export function ThemeToggle() {
       className="group relative rounded-xl p-3 text-foreground/70 transition hover:bg-foreground/5 hover:text-foreground"
     >
       {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {/* Tooltip for the side rail (md+). Hidden on mobile, where the toggle sits at
+          the right edge of the masthead and the label would push the page sideways. */}
       <span
-        className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background opacity-0 translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0"
+        className="pointer-events-none absolute left-full ml-3 hidden md:block top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background opacity-0 translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0"
       >
         {isDark ? "Switch to Light" : "Switch to Dark"}
       </span>
