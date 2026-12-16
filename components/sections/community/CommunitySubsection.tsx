@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Subsection } from "@/components/ui/Subsection";
 import { communityItems, type CommunityItem } from "@/data/community";
 
@@ -75,7 +75,7 @@ export function CommunitySubsection() {
       {/* Same name on every <details>, so opening one row closes the others */}
       <div className="mt-6 max-w-[54rem]">
         {getRows().map((row) => (
-          <details key={row.title} name="community" className="group border-b border-foreground/10">
+          <details key={row.title} name="community" className="disclosure group border-b border-foreground/10">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
               <div>
                 <h3
@@ -85,11 +85,11 @@ export function CommunitySubsection() {
                 </h3>
                 {row.category && <p className="mt-1 text-small text-foreground/70">{row.category}</p>}
               </div>
-              <ChevronDown
-                aria-hidden
-                className="size-5 shrink-0 text-accent transition-transform duration-300 group-open:rotate-180"
-                strokeWidth={1.5}
-              />
+              {/* Hairline plus; its upright stroke folds away when the row opens, leaving a minus */}
+              <span aria-hidden className="relative size-3.5 shrink-0 text-accent">
+                <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
+                <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current transition-transform duration-[450ms] ease-out group-open:scale-y-0" />
+              </span>
             </summary>
             <div className="space-y-8 pb-8 pt-1">
               {row.items.map((item) => (
