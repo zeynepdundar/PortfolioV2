@@ -8,7 +8,7 @@ export function PageSection({
     return (
       <section
         id={id}
-        className="min-h-screen flex items-start pt-28"
+        className="min-h-screen flex items-start pt-36 sm:pt-40"
       >
         {children}
       </section>
