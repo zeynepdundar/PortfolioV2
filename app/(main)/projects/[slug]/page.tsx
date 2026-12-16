@@ -5,6 +5,7 @@ import { PageSection } from "@/components/ui/PageSection";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ProjectLinkIcon } from "@/components/ui/ProjectLinkIcon";
+import { pageMetadata } from "@/lib/site";
 
 export function generateStaticParams() {
   return projects
@@ -20,18 +21,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  const title = `${project.title} — Zeynep Dündar`;
-  const description = project.details?.headline ?? project.summary[0];
-  // Link previews (LinkedIn, WhatsApp, Slack) show this image; without it they had none.
-  const images = project.ogImage
-    ? [{ url: project.ogImage, width: 1200, height: 627, alt: project.title }]
-    : undefined;
-  return {
-    title,
-    description,
-    openGraph: { title, description, images },
-    twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
-  };
+  // Link previews (LinkedIn, WhatsApp, Slack) show the project's own image, else the site's.
+  return pageMetadata({
+    title: project.title,
+    description: project.details?.headline ?? project.summary[0],
+    path: `/projects/${slug}`,
+    image: project.ogImage
+      ? { url: project.ogImage, width: 1200, height: 627, alt: project.title }
+      : undefined,
+  });
 }
 
 export default async function ProjectDetailsPage({

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { PageSection } from "@/components/ui/PageSection";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 
-export const metadata = { title: "Page not found · Zeynep Dündar" };
+export const metadata = { title: "Page not found" };
 
 const pages = [
   { href: "/", label: "Home" },

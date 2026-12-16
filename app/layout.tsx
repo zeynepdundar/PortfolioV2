@@ -1,20 +1,29 @@
 // app/layout.tsx
 import "./globals.css";
+import type { Metadata } from "next";
+import { SITE } from "@/lib/site";
 import localFont from "next/font/local";
 import { Instrument_Serif } from "next/font/google";
 import Providers from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/next";
 
 
-export const metadata = {
-  // Resolves relative Open Graph image paths (e.g. a project's ogImage) to full URLs.
-  metadataBase: new URL("https://zeynepdundar.me"),
-  title: "Zeynep Dündar",
-  description: "Software developer portfolio",
+export const metadata: Metadata = {
+  // Resolves relative paths (canonical addresses, Open Graph images) to full URLs.
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} · ${SITE.role}`,
+    template: `%s · ${SITE.name}`,
+  },
+  description: "Software engineer building web and mobile products, from enterprise systems to independently shipped apps. Open to frontend and full-stack roles.",
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 

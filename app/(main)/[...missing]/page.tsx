@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-export const metadata = { title: "Page not found · Zeynep Dündar" };
+export const metadata = { title: "Page not found" };
 
 /**
  * Sends every unknown URL to app/(main)/not-found.tsx, so the 404 is drawn
