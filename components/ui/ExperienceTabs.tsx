@@ -39,7 +39,7 @@ export function ExperienceTabs({ experiences }: Props) {
         <div
           role="tablist"
           aria-label="Work experience"
-          className="no-scrollbar mt-5 flex gap-1 overflow-x-auto md:mt-6 md:flex-col md:gap-0"
+          className="no-scrollbar mt-5 flex gap-6 overflow-x-auto md:mt-4 md:flex-col md:gap-0"
         >
           {tabs.map((tab, index) => {
             const isActive = index === activeIndex;
@@ -50,21 +50,28 @@ export function ExperienceTabs({ experiences }: Props) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(index)}
-                className={`relative min-h-11 shrink-0 whitespace-nowrap rounded-md px-5 py-2 text-left text-body transition-colors duration-200 md:whitespace-normal
-                  ${
-                    isActive
-                      ? "bg-accent/10 font-medium text-accent"
-                      : "text-foreground/80 hover:bg-foreground/[0.03] hover:text-foreground"
-                  }`}
+                className={`group min-h-11 shrink-0 whitespace-nowrap py-2 text-left text-body transition-colors duration-300 md:whitespace-normal
+                  ${isActive ? "font-medium text-foreground" : "text-foreground/60 hover:text-accent"}`}
               >
-                {/* Active indicator (left on desktop, bottom on mobile) */}
-                {isActive && (
-                  <>
-                    <span className="absolute inset-y-0 left-0 hidden w-[3px] rounded-l-md bg-accent md:block" />
-                    <span className="absolute inset-x-0 bottom-0 h-[2px] bg-accent md:hidden" />
-                  </>
-                )}
-                {tab}
+                {/* Active mark, quieter than the pencil stroke (kept for page-level
+                    marks: the nav, the hero, the email). Desktop: a short accent
+                    rule before the name, like a table of contents. Mobile, where
+                    the tabs run in a row: a thin rule under the name. */}
+                <span className="relative inline-flex items-center">
+                  <span
+                    aria-hidden="true"
+                    className={`hidden h-px bg-accent transition-all duration-300 ease-out md:block ${
+                      isActive ? "mr-2 w-2" : "mr-0 w-0"
+                    }`}
+                  />
+                  {tab}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-out md:hidden ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </span>
               </button>
             );
           })}
