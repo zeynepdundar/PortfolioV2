@@ -7,8 +7,8 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  * bottom-right corner, one in the bottom-left), very faint. On each page they
  * grow once, staggered, from the stem up through a soft edge
  * (public/images/botanical/anemone.png, tinted to the theme's ink). Then each
- * puts out a few sprigs from its real stem, drawn in the engraving's hand and
- * ending in a closed bud, one every several seconds, and the corner rests.
+ * puts out one sprig from its real stem, drawn in the engraving's hand and
+ * ending in a closed bud, and the corner rests.
  *
  * Finished strokes are kept on an offscreen "paper" so each frame only draws
  * what is still growing. Under reduced motion the finished state is drawn at
@@ -16,8 +16,8 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  */
 
 const SRC = "/images/botanical/anemone.png";
-/** Sprigs each flower grows after blooming (then the corner rests). */
-const SPRIGS_PER_FLOWER = 5;
+/** Sprigs each flower grows after blooming: one bud, then the corner rests. */
+const SPRIGS_PER_FLOWER = 1;
 
 /** The engraving is fetched once per visit and shared by every page. */
 let engraving: Promise<HTMLImageElement> | null = null;
@@ -409,7 +409,7 @@ function botanical(
       if (sprite) {
         for (const f of flowers) {
           if (f.done) {
-            // After the bloom: a few sprigs, one every several seconds.
+            // After the bloom: a single budding sprig, then rest.
             if (f.sprigs < SPRIGS_PER_FLOWER && t >= f.nextSprig) {
               sprigFrom(f);
               f.sprigs++;
