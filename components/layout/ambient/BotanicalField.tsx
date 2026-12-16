@@ -72,7 +72,8 @@ function botanical(
   let shownW = 0;
   let shownH = 0;
   let dirty = true;
-  let lastLevel = -1;
+  /** Page level as currently painted (eased towards live.intensity). */
+  let shown = live.intensity;
   let settleWhenReady = false;
 
   const contentBox = (w: number) => {
@@ -269,8 +270,7 @@ function botanical(
   function paint(active: { f: Flower; p: number }[]) {
     const { w, h } = size();
     ctx.clearRect(0, 0, w, h);
-    const level = live.intensity >= 1 ? 1 : 0.7;
-    ctx.globalAlpha = level;
+    ctx.globalAlpha = shown;
     ctx.drawImage(paper, 0, 0, w, h);
     for (const a of active) drawFlower(ctx, a.f, a.p);
     ctx.globalAlpha = 1;
@@ -315,9 +315,13 @@ function botanical(
     },
 
     frame(dt, t) {
-      const level = live.intensity;
-      if (level !== lastLevel) {
-        lastLevel = level;
+      // Ease towards this page's level, so moving between pages cross-fades.
+      const gap = live.intensity - shown;
+      if (Math.abs(gap) > 0.002) {
+        shown += gap * Math.min(1, dt * 2);
+        dirty = true;
+      } else if (gap !== 0) {
+        shown = live.intensity;
         dirty = true;
       }
 
