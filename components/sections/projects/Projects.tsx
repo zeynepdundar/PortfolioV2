@@ -246,7 +246,7 @@ function ProjectVisualInner({
         ) : mark ? (
           <div className={`text-foreground/85 ${markSize}`}>{mark}</div>
         ) : (
-          <span className="text-3xl font-light tracking-tight text-foreground/90 sm:text-4xl">
+          <span className="text-3xl tracking-tight text-foreground/90 sm:text-4xl">
             {brand?.wordmark ?? project.title}
           </span>
         )}

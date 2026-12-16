@@ -18,6 +18,7 @@ export const metadata = {
   },
 };
 
+// Two weights only: 400 for text, 500 for emphasis (see the type rule in globals.css).
 const satoshi = localFont({
   src: [
     {
@@ -28,11 +29,6 @@ const satoshi = localFont({
     {
       path: "./fonts/satoshi/Satoshi-Medium.woff2",
       weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/satoshi/Satoshi-Bold.woff2",
-      weight: "700",
       style: "normal",
     },
   ],

@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[100dvh] items-center justify-center text-center px-6">
       <div className="space-y-4">
-        <h1 className="text-display font-bold text-foreground">404</h1>
+        <h1 className="text-display text-foreground">404</h1>
 
         <p className="text-body-lg text-muted">
           Sorry, the page you’re looking for doesn’t exist.

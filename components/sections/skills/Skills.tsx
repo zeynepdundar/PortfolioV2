@@ -122,7 +122,7 @@ const Skills = () => {
                   />
                 </div>
                 <div>
-                  <span className="block text-sm font-light text-foreground/80">
+                  <span className="block text-sm text-foreground/80">
                     {skill.name}
                   </span>
                   <span className="block text-[10px] tracking-wide text-muted-foreground/40 uppercase">

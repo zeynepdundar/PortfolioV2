@@ -42,6 +42,8 @@
      - Labels (EXPERIENCE, STAY IN TOUCH, Tech stack…): .text-meta or small
        Satoshi.
      - Everything else: Satoshi.
+     - Satoshi weights: 400 for text, 500 for emphasis. No other weight
+       is loaded, so light, semibold and bold would only be faked.
      Use this variable for every serif. It also overrides Tailwind's own
      --font-serif, so the font-serif utility gets this face too instead of
      the system serif (New York on Apple devices). */
@@ -51,12 +53,12 @@
 
 @layer utilities {
   .text-display {
-    @apply text-3xl sm:text-4xl font-light tracking-tight leading-tight;
+    @apply text-3xl sm:text-4xl font-normal tracking-tight leading-tight;
   }
 
   /* Section titles (h2) */
   .text-heading {
-    @apply text-2xl sm:text-3xl font-light tracking-tight leading-snug;
+    @apply text-2xl sm:text-3xl font-normal tracking-tight leading-snug;
   }
 
   /* Card / item titles (h3) */
