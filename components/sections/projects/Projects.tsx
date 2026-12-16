@@ -457,12 +457,18 @@ function ExperimentItem({ project }: { project: Project }) {
       rel="noopener noreferrer"
       className="group block"
     >
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border/30">
-        <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-          {renderMedia(project.media[0])}
+      {/* Same hairline frame as the featured projects, at a smaller scale */}
+      <div className={MAT}>
+        <div className="relative aspect-video w-full overflow-hidden rounded-[2px]">
+          <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+            {renderMedia(project.media[0])}
+          </div>
         </div>
       </div>
-      <h4 className="text-title mt-4 text-foreground/90 group-hover:text-foreground">
+      <h4
+        className="mt-4 text-[1.35rem] leading-tight tracking-tight text-foreground/90 group-hover:text-foreground"
+        style={{ fontFamily: "var(--font-perfectly-nineties)" }}
+      >
         {project.title}
       </h4>
       <p className="text-body mt-1 text-foreground/80">
