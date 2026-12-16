@@ -16,10 +16,9 @@ export default function TopBar() {
 
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <SideNav />
-          {/* Theme toggle — on mobile only, where the side rail is hidden */}
-          <div className="md:hidden">
-            <ThemeToggle />
-          </div>
+          {/* Hairline divider between the page links and the theme switch */}
+          <span aria-hidden="true" className="hidden h-4 w-px bg-foreground/15 sm:block" />
+          <ThemeToggle />
         </div>
       </div>
 

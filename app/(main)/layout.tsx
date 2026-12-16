@@ -1,7 +1,6 @@
 import Background from "@/components/layout/Background";
 import Footer from "@/components/layout/Footer";
 import TopBar from "@/components/layout/TopBar";
-import UtilityRail from "@/components/layout/UtilityRail";
 
 
 export default function MainLayout({
@@ -54,7 +53,6 @@ export default function MainLayout({
         </div>
       </main>
       <TopBar />
-      <UtilityRail />
     </div>
   );
 }

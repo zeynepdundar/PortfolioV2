@@ -3,7 +3,6 @@ import { PageSection } from "../../ui/PageSection";
 import { SectionHeader } from "../../ui/SectionHeader";
 import { SectionContainer } from "../../ui/SectionContainer";
 
-/** Same icons, size and hover as the side rail (UtilityRail). */
 const links = [
   { href: "https://github.com/zeynepdundar", label: "GitHub", icon: Github },
   { href: "https://www.linkedin.com/in/zeynep-dundar/", label: "LinkedIn", icon: Linkedin },
@@ -28,7 +27,7 @@ export default function Contact() {
 
             <p className="text-body-lg text-foreground/80">
               You can also ask me about motorcycles, help me practice Spanish,
-              or just say hello <span className="not-italic">👋</span>
+              or just say hello.
             </p>
 
             <div className="pt-8">
