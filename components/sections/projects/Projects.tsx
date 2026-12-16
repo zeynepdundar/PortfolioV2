@@ -100,11 +100,7 @@ function StackedScreens({
   priority?: boolean;
 }) {
   return (
-    <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/[0.10] via-foreground/[0.03] to-foreground/[0.07]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-1/4 -top-1/3 h-2/3 w-2/3 rounded-full bg-primary/15 blur-3xl"
-      />
+    <div className={`group aspect-[16/10] w-full ${MAT_INNER}`}>
       {items.map((item, i) => (
         <div
           key={item.src}
@@ -209,7 +205,22 @@ function WindowChrome() {
   );
 }
 
-function ProjectVisual({
+/** Shared hairline frame around every project visual: the same thin rule
+ *  as the masthead, so screenshots in different brand colours read as
+ *  plates on one page. (The thick paper card stays the photo's alone.) */
+const MAT = "rounded-[4px] border border-foreground/10 p-[1%]";
+
+const MAT_INNER = "relative overflow-hidden rounded-[2px] bg-[#f6f2ed] dark:bg-[#1d1a18]";
+
+function ProjectVisual(props: { project: Project; priority?: boolean }) {
+  return (
+    <div className={MAT}>
+      <ProjectVisualInner {...props} />
+    </div>
+  );
+}
+
+function ProjectVisualInner({
   project,
   priority = false,
 }: {
@@ -225,13 +236,9 @@ function ProjectVisual({
         : "h-20 w-20 sm:h-24 sm:w-24";
     return (
       <div
-        className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-foreground/[0.05] via-foreground/[0.02] to-foreground/[0.06]"
+        className={`flex aspect-[16/10] w-full items-center justify-center ${MAT_INNER}`}
         style={brand?.accent ? { background: brand.accent } : undefined}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-1/3 left-1/2 h-2/3 w-2/3 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
-        />
         {brand?.logo ? (
           <div className="relative h-16 w-52">
             <Image src={brand.logo} alt={brand.wordmark ?? project.title} fill priority={priority} className="object-contain" />
@@ -249,12 +256,14 @@ function ProjectVisual({
 
   if (project.display === "showcase") {
     return (
-      <ShowcaseVisual
-        items={project.media.slice(0, 2)}
-        mark={project.brand?.mark}
-        label={`${project.brand?.wordmark ?? project.title} product screens`}
-        priority={priority}
-      />
+      <div className={`${MAT_INNER} px-[7%] pb-[5%] pt-[7%]`}>
+        <ShowcaseVisual
+          items={project.media.slice(0, 2)}
+          mark={project.brand?.mark}
+          label={`${project.brand?.wordmark ?? project.title} product screens`}
+          priority={priority}
+        />
+      </div>
     );
   }
 
@@ -264,7 +273,7 @@ function ProjectVisual({
 
   return (
     <div
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_-28px_rgba(0,0,0,0.5)]"
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]"
       style={project.mediaAspect ? { aspectRatio: project.mediaAspect } : undefined}
     >
       {renderMedia(project.media[0], priority)}
@@ -481,7 +490,7 @@ export default function Projects() {
             subtitle="Selected work across enterprise platforms, product engineering, and independent ventures."
           />
 
-          <div className="space-y-18 lg:space-y-28">
+          <div className="space-y-18 lg:space-y-20">
             {featured.map((project, idx) => (
               <FeaturedRow key={project.title} project={project} index={idx} />
             ))}
