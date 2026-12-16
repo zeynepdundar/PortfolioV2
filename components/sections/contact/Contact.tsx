@@ -18,7 +18,7 @@ export default function Contact() {
     <PageSection id="contact">
       <SectionContainer>
         <div className="w-full max-w-3xl">
-          <p className="text-meta">Contact</p>
+          <p className="text-meta">Open to frontend &amp; full-stack roles</p>
 
           {/* Same voice as the hero: sans heading, serif italic for the emphasis */}
           <h1 className="mt-6 text-[clamp(2.25rem,4vw,4rem)] font-medium leading-[1.12] tracking-[-0.035em] text-foreground">
@@ -28,7 +28,8 @@ export default function Contact() {
 
           <div className="mt-8 max-w-2xl space-y-4">
             <p className="text-body-lg text-foreground/80">
-              Write to me about a project, frontend architecture, or a good joke.
+              Hiring for a frontend or full-stack role, or have a project in mind?
+              Write&nbsp;to&nbsp;me. A good joke works too.
             </p>
             <p className="text-body-lg text-foreground/80">
               You can also ask me about motorcycles, help me practice Spanish,
