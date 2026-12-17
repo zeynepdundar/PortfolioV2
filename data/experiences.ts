@@ -37,9 +37,9 @@ export const experiences: Experience[] = [
     company: "LINGA",
     period: "Feb 2023 – Mar 2026",
     description:
-      "Built and maintained the back-office UI of a global, cloud-based restaurant operating system. Migrated large-scale legacy interfaces to Angular within a 15+ engineer Agile team, collaborating closely with product managers and designers to deliver high-reliability features at scale.",
+      "Built and maintained the back-office UI of a global, cloud-based restaurant operating system. Migrated large-scale legacy interfaces to Angular within a 15+ engineer Agile team spread across Canada, the US, Türkiye and India, collaborating closely with product managers and designers to deliver high-reliability features at scale.",
     highlights: [
-      "Rebuilt 10+ core back-office screens as part of the AngularJS-to-Angular migration team, contributing to an 80% reduction in production UI defects.",
+      "Rebuilt 10+ core back-office screens as part of the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to an 80% reduction in production UI defects.",
       "Implemented role-based access and feature gating by role, account type, and subscription tier.",
       "Consolidated recurring UI patterns into 12 shared Angular components used across 8 modules.",
     ],
