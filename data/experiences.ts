@@ -42,6 +42,7 @@ export const experiences: Experience[] = [
       "Rebuilt **10+ core screens** of the back office in the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to **80% fewer UI defects** in production.",
       "Implemented role-based access and feature gating by role, account type, and subscription tier.",
       "Consolidated recurring UI patterns into **12 shared components** used across **8 modules**.",
+      "Onboarded new engineers to the Angular codebase and reviewed their pull requests.",
     ],
     logo: "/logos/linga_logo.jpeg",
     companyUrl: "https://www.lingapos.com/",
