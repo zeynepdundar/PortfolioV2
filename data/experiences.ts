@@ -39,9 +39,9 @@ export const experiences: Experience[] = [
     description:
       "Built and maintained the back-office UI of a global, cloud-based restaurant operating system. Migrated large-scale legacy interfaces to Angular within a 15+ engineer Agile team spread across Canada, the US, Türkiye and India, collaborating closely with product managers and designers to deliver high-reliability features at scale.",
     highlights: [
-      "Rebuilt **10+** core back-office screens as part of the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to an **80%** reduction in production UI defects.",
+      "Rebuilt **10+ core screens** of the back office in the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to **80% fewer UI defects** in production.",
       "Implemented role-based access and feature gating by role, account type, and subscription tier.",
-      "Consolidated recurring UI patterns into **12** shared Angular components used across **8 modules**.",
+      "Consolidated recurring UI patterns into **12 shared components** used across **8 modules**.",
     ],
     logo: "/logos/linga_logo.jpeg",
     companyUrl: "https://www.lingapos.com/",
@@ -52,7 +52,12 @@ export const experiences: Experience[] = [
     company: "Accenture",
     period: "Mar 2021 – Apr 2022",
     description:
-      "Contributed to enterprise client projects for Mercedes-Benz and Roche. Built and launched Mercedes-Benz's B2B e-commerce platform across **19+ countries**. Designed accessible, reusable UI components and contributed to shared design system libraries.",
+      "Contributed to enterprise client projects for Mercedes-Benz and Roche. Built and shipped features for Mercedes-Benz's B2B e-commerce platform serving **19+ markets**. Designed accessible, reusable UI components and contributed to shared design system libraries.",
+    highlights: [
+      "Mercedes-Benz: built and shipped features for the B2B e-commerce platform serving **19+ markets**, in a 20-person cross-functional team.",
+      "Built reusable, accessible React components for a shared Storybook design system, tested with Jest and React Testing Library and reused across the team.",
+      "Roche: built a React and Electron desktop app that validates real-time lab data over MQTT, and resolved a critical data contract mismatch across the backend, frontend and IoT layers.",
+    ],
     logo: "/logos/accenture_logo.jpeg",
     companyUrl: "https://www.accenture.com/us-en",
     stack: ["React", "Next.js", "TypeScript", "Storybook", "Electron"],

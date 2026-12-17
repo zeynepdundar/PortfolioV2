@@ -18,14 +18,14 @@ function getHighlights(exp: Experience) {
 }
 
 /**
- * Figures wrapped in **…** in the data (10+, 80%, 19+ countries) are set a
+ * Figures wrapped in **…** in the data (10+ core screens, 19+ markets) are set a
  * step darker and in medium weight: enough to catch the eye when scanning,
  * without bolding the line.
  */
 function Emphasis({ text }: { text: string }) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 ? (
-      <span key={i} className="font-medium text-foreground">
+      <span key={i} className="whitespace-nowrap font-medium text-foreground">
         {part}
       </span>
     ) : (
