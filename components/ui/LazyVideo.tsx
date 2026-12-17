@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { posterFor } from "@/lib/media";
 
-/** The still shown until a video loads: the poster that sits next to it, e.g. pokedex.mp4 → pokedex.poster.webp. */
-export function posterFor(src: string) {
-  return src.replace(/\.mp4$/, ".poster.webp");
-}
 
 /**
  * A muted, looping demo that downloads only when it comes near the screen.

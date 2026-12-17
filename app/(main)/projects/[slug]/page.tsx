@@ -6,7 +6,8 @@ import { SectionContainer } from "@/components/ui/SectionContainer";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ProjectLinkIcon } from "@/components/ui/ProjectLinkIcon";
 import { pageMetadata } from "@/lib/site";
-import { LazyVideo, posterFor } from "@/components/ui/LazyVideo";
+import { LazyVideo } from "@/components/ui/LazyVideo";
+import { posterFor } from "@/lib/media";
 
 export function generateStaticParams() {
   return projects
