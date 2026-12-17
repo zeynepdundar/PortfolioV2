@@ -19,6 +19,9 @@ function getHighlights(exp: Experience) {
 
 const formatPeriod = (period: string) => period.replace(/\s*[–-]\s*/, " — ");
 
+/** Dates read as a quiet label, set apart from the role: small caps, even figures. */
+const PERIOD = "text-label uppercase tracking-[0.12em] tabular-nums text-foreground/60";
+
 export function ExperienceTabs({ experiences }: Props) {
   const mainRoles = experiences.filter((exp) => !exp.early);
   const earlyRoles = experiences.filter((exp) => exp.early);
@@ -60,14 +63,14 @@ export function ExperienceTabs({ experiences }: Props) {
                 <span className="relative inline-flex items-center">
                   <span
                     aria-hidden="true"
-                    className={`hidden h-px bg-accent transition-all duration-300 ease-out md:block ${
-                      isActive ? "mr-2 w-2" : "mr-0 w-0"
+                    className={`hidden h-[1.5px] bg-accent transition-all duration-300 ease-out md:block ${
+                      isActive ? "mr-2.5 w-4" : "mr-0 w-0"
                     }`}
                   />
                   {tab}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-1 h-px origin-left bg-accent transition-transform duration-300 ease-out md:hidden ${
+                    className={`absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-accent transition-transform duration-300 ease-out md:hidden ${
                       isActive ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -122,16 +125,11 @@ function RolePanel({ exp }: { exp: Experience }) {
           >
             {exp.company}
           </h3>
-          <div className="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5">
-            <p className="text-body text-accent">{exp.role}</p>
-            <span aria-hidden="true" className="hidden text-foreground/30 sm:inline">
-              ·
-            </span>
-            <p className="text-small text-foreground/70">
-              {period}
-              {isCurrent && <span className="text-accent"> · Current role</span>}
-            </p>
-          </div>
+          <p className="mt-0.5 text-body text-accent">{exp.role}</p>
+          <p className={`mt-1.5 ${PERIOD}`}>
+            {period}
+            {isCurrent && <span className="text-accent"> · Current role</span>}
+          </p>
         </div>
       </div>
 
@@ -207,7 +205,7 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
                     {exp.role.replace(/\s*\(part-time\)/i, "")}
                   </span>
                 </h4>
-                <p className="shrink-0 text-small text-foreground/70">{formatPeriod(exp.period)}</p>
+                <p className={`mt-1 shrink-0 sm:mt-0 ${PERIOD}`}>{formatPeriod(exp.period)}</p>
               </div>
               <p className="mt-1 text-body text-foreground/80">{exp.description}</p>
               {exp.stack?.length ? (
