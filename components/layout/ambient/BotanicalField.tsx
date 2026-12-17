@@ -6,7 +6,7 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  * Four engraved anemones in the margins (one on the right edge, a pair in the
  * bottom-right corner, one in the bottom-left), very faint. On each page they
  * grow once, staggered, from the stem up through a soft edge
- * (public/images/botanical/anemone.png, tinted to the theme's ink). Then each
+ * (public/images/botanical/anemone.webp, tinted to the theme's ink). Then each
  * puts out one sprig from its real stem, drawn in the engraving's hand and
  * ending in a closed bud, and the corner rests.
  *
@@ -15,7 +15,7 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  * once.
  */
 
-const SRC = "/images/botanical/anemone.png";
+const SRC = "/images/botanical/anemone.webp";
 /** Sprigs each flower grows after blooming: one bud, then the corner rests. */
 const SPRIGS_PER_FLOWER = 1;
 

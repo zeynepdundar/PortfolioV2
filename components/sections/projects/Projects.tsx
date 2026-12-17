@@ -32,6 +32,7 @@ import { ProjectLinkIcon } from "@/components/ui/ProjectLinkIcon";
 import { ProjectGallery } from "@/components/ui/ProjectGallery";
 import { Button } from "@/components/ui/Button";
 import { Subsection } from "@/components/ui/Subsection";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 
 /* ------------------------------------------------------------------ */
 /* Media                                                              */
@@ -40,14 +41,7 @@ import { Subsection } from "@/components/ui/Subsection";
 function renderMedia(item: ProjectMediaItem, priority = false) {
   if (item.type === "video") {
     return (
-      <video
-        src={item.src}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-full w-full object-cover object-top"
-      />
+      <LazyVideo src={item.src} className="h-full w-full object-cover object-top" />
     );
   }
   return (

@@ -6,6 +6,7 @@ import { SectionContainer } from "@/components/ui/SectionContainer";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { ProjectLinkIcon } from "@/components/ui/ProjectLinkIcon";
 import { pageMetadata } from "@/lib/site";
+import { LazyVideo, posterFor } from "@/components/ui/LazyVideo";
 
 export function generateStaticParams() {
   return projects
@@ -105,14 +106,7 @@ export default async function ProjectDetailsPage({
             <div className="mt-16 flex flex-col items-center">
               <div className="w-full max-w-[300px] overflow-hidden rounded-[2rem] border border-border/40 bg-foreground/[0.03] p-2 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.55)]">
                 <div className="relative aspect-[484/1036] w-full overflow-hidden rounded-[1.6rem]">
-                  <video
-                    src={project.demoVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
+                  <LazyVideo src={project.demoVideo} className="h-full w-full object-cover" />
                 </div>
               </div>
               <p className="mt-4 text-label text-muted-foreground">App demo</p>
@@ -187,6 +181,8 @@ export default async function ProjectDetailsPage({
                     {item.type === "video" ? (
                       <video
                         src={item.src}
+                        poster={posterFor(item.src)}
+                        preload="none"
                         controls
                         playsInline
                         className="h-full w-full object-cover"
