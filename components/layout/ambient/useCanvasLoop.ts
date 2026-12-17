@@ -13,6 +13,13 @@ export type Scene = {
   destroy?: () => void;
 };
 
+/**
+ * How a scene is rendered. A soft, blurred scene can draw at a fraction of the
+ * screen's resolution and fewer frames a second: it looks the same, and the
+ * browser has far less to do while the page scrolls.
+ */
+export type LoopOptions = { resolution?: number; fps?: number };
+
 /** Values the page can change while a scene runs, without restarting it. */
 export type Live = { intensity: number };
 
@@ -33,7 +40,8 @@ function paletteFor(dark: boolean): Palette {
  * is hidden, and no animation under prefers-reduced-motion (a scene with
  * settle() draws its finished state instead).
  */
-export function useCanvasLoop(setup: Setup, intensity = 1) {
+export function useCanvasLoop(setup: Setup, intensity = 1, options: LoopOptions = {}) {
+  const { resolution, fps } = options;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const live = useRef<Live>({ intensity });
 
@@ -54,7 +62,7 @@ export function useCanvasLoop(setup: Setup, intensity = 1) {
     const scene = setup(ctx, paletteFor(resolvedTheme === "dark"), () => ({ w, h }), live.current);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = resolution ?? Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -80,12 +88,15 @@ export function useCanvasLoop(setup: Setup, intensity = 1) {
     let raf = 0;
     let last = performance.now();
     let t = 0;
+    const step = fps ? 1000 / fps : 0;
     const loop = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      raf = requestAnimationFrame(loop);
+      // Skip frames until a step has passed (a little slack so 60Hz gives an even 30).
+      if (step && now - last < step - 2) return;
+      const dt = Math.min((now - last) / 1000, step ? step / 500 : 0.05);
       last = now;
       t += dt;
       scene.frame(dt, t);
-      raf = requestAnimationFrame(loop);
     };
     const onVisibility = () => {
       cancelAnimationFrame(raf);

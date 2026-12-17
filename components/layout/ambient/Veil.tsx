@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasLoop";
 
 /**
@@ -8,23 +10,35 @@ import { useCanvasLoop, type Live, type Palette, type Scene } from "./useCanvasL
  * family, visible enough to give the page a living surface.
  */
 
+// The ribbons are blurred by ~56px, so a quarter of the screen's resolution
+// looks the same and is about 1/16th of the pixels (1/64th on a retina
+// screen). They drift slowly, so 30 frames a second is plenty.
+const RESOLUTION = 0.25;
+const FPS = 30;
+const BLUR = 56;
+
 // Share of ribbon strength kept once the header has scrolled away.
 const VEIL_FLOOR = 0.25;
 
-// Static paper grain, generated once and tiled.
-function renderGrain(): HTMLCanvasElement {
+// Static paper grain, generated once and tiled. It needs full resolution, so
+// it lives in its own still layer instead of the low-resolution canvas. The
+// blend is baked in: ink specks with their own alpha (what "multiply" did on
+// paper, "screen" in the dark), so the layer composites without a blend mode,
+// which would make the browser re-blend the whole screen on every scroll.
+function renderGrain(dark: boolean): string {
   const n = 160;
   const c = document.createElement("canvas");
   c.width = c.height = n;
   const g = c.getContext("2d")!;
   const img = g.createImageData(n, n);
+  const ink = dark ? 255 : 0;
   for (let i = 0; i < img.data.length; i += 4) {
-    const v = Math.random() * 255;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 255;
+    const v = Math.random();
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = ink;
+    img.data[i + 3] = Math.round((dark ? v : 1 - v) * 255);
   }
   g.putImageData(img, 0, 0);
-  return c;
+  return c.toDataURL();
 }
 
 function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: number; h: number }, live: Live): Scene {
@@ -46,7 +60,6 @@ function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: numb
     { y: 0.32, amp: 0.1, len: 1.0, speed: 0.04, width: 250, rgb: taupe, a: 0.48 },
     { y: 0.46, amp: 0.06, len: 1.5, speed: -0.05, width: 180, rgb: powder, a: 0.4 },
   ];
-  const grain = ctx.createPattern(renderGrain(), "repeat");
   // Eased copy of live.intensity, so moving between pages cross-fades.
   let level = live.intensity;
 
@@ -84,7 +97,8 @@ function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: numb
       }
 
       ctx.save();
-      ctx.filter = "blur(56px)";
+      // The filter works in canvas pixels, so it scales with the resolution.
+      ctx.filter = `blur(${BLUR * RESOLUTION}px)`;
       ctx.lineCap = "round";
       for (const b of bands) {
         ctx.beginPath();
@@ -103,21 +117,27 @@ function veil(ctx: CanvasRenderingContext2D, pal: Palette, size: () => { w: numb
         ctx.stroke();
       }
       ctx.restore();
-
-      if (grain) {
-        // Grain stays constant: it is the paper, not part of the colour.
-        ctx.globalAlpha = (pal.dark ? 0.05 : 0.02) * Math.min(1, level * 1.5);
-        ctx.globalCompositeOperation = pal.dark ? "screen" : "multiply";
-        ctx.fillStyle = grain;
-        ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = "source-over";
-        ctx.globalAlpha = 1;
-      }
     },
   };
 }
 
 export default function Veil({ intensity }: { intensity: number }) {
-  const ref = useCanvasLoop(veil, intensity);
-  return <canvas ref={ref} className="absolute inset-0" />;
+  const ref = useCanvasLoop(veil, intensity, { resolution: RESOLUTION, fps: FPS });
+  const dark = useTheme().resolvedTheme === "dark";
+  const grainRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (grainRef.current) grainRef.current.style.backgroundImage = `url(${renderGrain(dark)})`;
+  }, [dark]);
+
+  return (
+    <>
+      <canvas ref={ref} className="absolute inset-0" />
+      {/* Grain stays constant: it is the paper, not part of the colour. */}
+      <div
+        ref={grainRef}
+        className="absolute inset-0 transition-opacity duration-1000"
+        style={{ opacity: (dark ? 0.05 : 0.02) * Math.min(1, intensity * 1.5) }}
+      />
+    </>
+  );
 }
