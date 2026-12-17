@@ -179,14 +179,12 @@ function RolePanel({ exp }: { exp: Experience }) {
         </div>
       )}
 
-      {/* Tech stack — plain text, no chips */}
+      {/* Stack — one quiet line under the role, a footnote rather than a section */}
       {exp.stack?.length ? (
-        <div className="mt-8">
-          <span className="text-label font-medium text-foreground/70">Tech stack</span>
-          <p className="mt-3 text-small text-foreground/70">
-            {exp.stack.join(" · ")}
-          </p>
-        </div>
+        <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="text-label font-medium text-foreground/50">Stack</span>
+          <span className="text-small text-foreground/70">{exp.stack.join(" · ")}</span>
+        </p>
       ) : null}
     </>
   );

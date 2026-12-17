@@ -22,6 +22,9 @@
   --primary-ring: rgba(202, 101, 165, 0.35);
   /* Dusty rose — the shared accent: nav active line, link hovers, project subtitles */
   --accent: #884957;
+  /* Selected text: a pale rose wash with burgundy ink */
+  --selection: #e5cdd1;
+  --selection-ink: #57343f;
   --border-radius: 9999px;
   --transition: all 0.25s ease-in-out;
 
@@ -80,6 +83,14 @@
   --primary-soft: #2a0f1c;
   /* Lighter dusty rose so it stays readable on the dark background */
   --accent: #c98da0;
+  /* The same pair turned over: deep burgundy wash, pale rose ink */
+  --selection: #5a3540;
+  --selection-ink: #f3dfe4;
+}
+
+::selection {
+  background-color: var(--selection);
+  color: var(--selection-ink);
 }
 
 /* Semantic tokens for Tailwind */
