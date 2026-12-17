@@ -17,6 +17,23 @@ function getHighlights(exp: Experience) {
     .filter(Boolean);
 }
 
+/**
+ * Figures wrapped in **…** in the data (10+, 80%, 19+ countries) are set a
+ * step darker and in medium weight: enough to catch the eye when scanning,
+ * without bolding the line.
+ */
+function Emphasis({ text }: { text: string }) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="font-medium text-foreground">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 const formatPeriod = (period: string) => period.replace(/\s*[–-]\s*/, " — ");
 
 /** Dates read as a quiet label, set apart from the role: small caps, even figures. */
@@ -138,7 +155,9 @@ function RolePanel({ exp }: { exp: Experience }) {
         {getHighlights(exp).map((item) => (
           <li key={item} className="flex gap-4">
             <span aria-hidden="true" className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-accent" />
-            <span>{item}</span>
+            <span>
+              <Emphasis text={item} />
+            </span>
           </li>
         ))}
       </ul>
@@ -207,7 +226,9 @@ function EarlyRolesPanel({ roles }: { roles: Experience[] }) {
                 </h4>
                 <p className={`mt-1 shrink-0 sm:mt-0 ${PERIOD}`}>{formatPeriod(exp.period)}</p>
               </div>
-              <p className="mt-1 text-body text-foreground/80">{exp.description}</p>
+              <p className="mt-1 text-body text-foreground/80">
+                <Emphasis text={exp.description} />
+              </p>
               {exp.stack?.length ? (
                 <p className="mt-1 text-small text-foreground/70">
                   {exp.stack.join(" · ")}

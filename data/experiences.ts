@@ -39,9 +39,9 @@ export const experiences: Experience[] = [
     description:
       "Built and maintained the back-office UI of a global, cloud-based restaurant operating system. Migrated large-scale legacy interfaces to Angular within a 15+ engineer Agile team spread across Canada, the US, Türkiye and India, collaborating closely with product managers and designers to deliver high-reliability features at scale.",
     highlights: [
-      "Rebuilt 10+ core back-office screens as part of the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to an 80% reduction in production UI defects.",
+      "Rebuilt **10+** core back-office screens as part of the AngularJS-to-Angular migration, in a 15+ engineer team spread across Canada, the US, Türkiye and India, contributing to an **80%** reduction in production UI defects.",
       "Implemented role-based access and feature gating by role, account type, and subscription tier.",
-      "Consolidated recurring UI patterns into 12 shared Angular components used across 8 modules.",
+      "Consolidated recurring UI patterns into **12** shared Angular components used across **8 modules**.",
     ],
     logo: "/logos/linga_logo.jpeg",
     companyUrl: "https://www.lingapos.com/",
@@ -52,7 +52,7 @@ export const experiences: Experience[] = [
     company: "Accenture",
     period: "Mar 2021 – Apr 2022",
     description:
-      "Contributed to enterprise client projects for Mercedes-Benz and Roche. Built and launched Mercedes-Benz's B2B e-commerce platform across 19+ countries. Designed accessible, reusable UI components and contributed to shared design system libraries.",
+      "Contributed to enterprise client projects for Mercedes-Benz and Roche. Built and launched Mercedes-Benz's B2B e-commerce platform across **19+ countries**. Designed accessible, reusable UI components and contributed to shared design system libraries.",
     logo: "/logos/accenture_logo.jpeg",
     companyUrl: "https://www.accenture.com/us-en",
     stack: ["React", "Next.js", "TypeScript", "Storybook", "Electron"],
@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
       "Co-developed an internal HR automation platform for payroll, scheduling and performance tracking.",
     highlights: [
       "Built end-to-end features for an internal HR automation platform with Java/Spring Boot services and an AngularJS frontend.",
-      "Added multilingual support to a React application used in 5 markets.",
+      "Added multilingual support to a React application used in **5 markets**.",
     ],
     logo: "/logos/renault_logo.jpeg",
     companyUrl: "https://www.renaultgroup.com/en/",
