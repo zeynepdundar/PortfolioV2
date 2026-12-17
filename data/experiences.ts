@@ -45,7 +45,7 @@ export const experiences: Experience[] = [
     ],
     logo: "/logos/linga_logo.jpeg",
     companyUrl: "https://www.lingapos.com/",
-    stack: ["Angular", "TypeScript", "RxJS", "Sass"],
+    stack: ["Angular", "AngularJS", "TypeScript", "RxJS"],
   },
   {
     role: "Frontend Engineer",
@@ -84,7 +84,7 @@ export const experiences: Experience[] = [
     early: true,
     logo: "/logos/vakifbank.png",
     companyUrl: "https://www.vakifbank.com.tr/",
-    stack: ["C#", ".NET", "JavaScript", "Oracle"],
+    stack: [".NET", "Oracle"],
   },
   {
     role: "Software Engineer (Part-Time)",
@@ -95,7 +95,7 @@ export const experiences: Experience[] = [
     early: true,
     logo: "/logos/softtech_logo.jpeg",
     companyUrl: "https://softtech.com.tr/",
-    stack: ["Java", "Selenium", "Cucumber"],
+    stack: ["Selenium", "Cucumber"],
   },
   {
     role: "Full Stack Developer (Part-Time)",
@@ -106,6 +106,6 @@ export const experiences: Experience[] = [
     early: true,
     logo: "/logos/webbilir_logo.jpeg",
     companyUrl: "https://webbilir.com/",
-    stack: ["Angular", "TypeScript", "C#", ".NET", "SQL Server", "Firebase"],
+    stack: ["Angular", ".NET", "SQL Server"],
   },
 ];
