@@ -63,10 +63,10 @@ export const experiences: Experience[] = [
   },
   {
     role: "Full-Stack Software Engineer",
-    company: "Groupe Renault",
+    company: "Renault Group",
     period: "Sep 2020 – Jan 2021",
     description:
-      "Co-developed an internal HR automation platform streamlining payroll, scheduling, and performance tracking, significantly reducing operational workload across departments.",
+      "Co-developed an internal HR automation platform for payroll, scheduling and performance tracking.",
     highlights: [
       "Built end-to-end features for an internal HR automation platform with Java/Spring Boot services and an AngularJS frontend.",
       "Added multilingual support to a React application used in 5 markets.",
@@ -80,18 +80,18 @@ export const experiences: Experience[] = [
     company: "VakıfBank",
     period: "Dec 2019 – Sep 2020",
     description:
-      "Built a web interface for Oracle database administration, replacing command-based operations with UI-driven workflows.",
+      "Built a web interface that replaced command-line Oracle administration, and a stored procedure for automated emails.",
     early: true,
     logo: "/logos/vakifbank.png",
     companyUrl: "https://www.vakifbank.com.tr/",
     stack: ["C#", ".NET", "JavaScript", "Oracle"],
   },
   {
-    role: "Software Development Specialist (Part-Time)",
+    role: "Software Engineer (Part-Time)",
     company: "Softtech",
     period: "Jun 2019 – Nov 2019",
     description:
-      "Developed automated test suites for regression coverage and behavior-driven testing.",
+      "Turned requirements into use cases and test cases, then automated them as BDD regression suites.",
     early: true,
     logo: "/logos/softtech_logo.jpeg",
     companyUrl: "https://softtech.com.tr/",
@@ -102,10 +102,10 @@ export const experiences: Experience[] = [
     company: "Webbilir Consulting",
     period: "Jul 2018 – Jun 2019",
     description:
-      "Built client web applications across frontend and backend, including authentication, data modeling, and deployment.",
+      "Built two client web apps from scratch and maintained three more, covering authentication, data modeling and deployment.",
     early: true,
     logo: "/logos/webbilir_logo.jpeg",
     companyUrl: "https://webbilir.com/",
-    stack: ["Angular", "JavaScript", "C#", ".NET", "Firebase"],
+    stack: ["Angular", "TypeScript", "C#", ".NET", "SQL Server", "Firebase"],
   },
 ];
