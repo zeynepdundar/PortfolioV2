@@ -309,7 +309,9 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      // The first row is on screen at load: show it with the page, not after
+      // the scripts arrive. The rest still rise in as they are scrolled to.
+      initial={index === 0 ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
