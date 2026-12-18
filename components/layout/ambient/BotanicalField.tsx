@@ -107,6 +107,12 @@ function botanical(
   let sprite: HTMLCanvasElement | null = null;
   const tmp = document.createElement("canvas");
   const tctx = tmp.getContext("2d")!;
+  // Growing sprigs are stroked here without a filter, then blurred onto the
+  // target in one draw. A filter on every stroke (~30 per sprig) made the
+  // browser blur a full-screen layer each time and dropped frames for the
+  // seconds the sprigs grew, which read as the page catching on scroll.
+  const scratch = document.createElement("canvas");
+  const sctx = scratch.getContext("2d")!;
 
   let flowers: Flower[] = [];
   let sprigs: Sprig[] = [];
@@ -208,12 +214,10 @@ function botanical(
     };
   }
 
-  /** Draw a sprig to `target` at growth share `p` (stalk first, then the bud swells). */
-  function drawSprig(target: CanvasRenderingContext2D, s: Sprig, p: number) {
+  /** Stroke a sprig at growth share `p` (stalk first, then the bud swells), unfiltered. */
+  function strokeSprig(target: CanvasRenderingContext2D, s: Sprig, p: number) {
     const reach = Math.min(1, p / 0.7);
     target.save();
-    target.globalAlpha *= flowerAlpha;
-    target.filter = "blur(0.5px)";
     target.strokeStyle = `rgb(${ink})`;
     target.lineCap = "round";
     target.lineJoin = "round";
@@ -236,6 +240,22 @@ function botanical(
       const tip = onStalk(s, 1);
       engravedBud(target, tip.x, tip.y, tip.dir, s.bud * (0.35 + 0.65 * k));
     }
+    target.restore();
+  }
+
+  /** Draw sprigs to `target` with the flowers' ink, opacity and softness, in one filtered draw. */
+  function drawSprigs(target: CanvasRenderingContext2D, list: { s: Sprig; p: number }[]) {
+    if (!list.length) return;
+    const { w, h } = size();
+    sctx.save();
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.clearRect(0, 0, scratch.width, scratch.height);
+    sctx.restore();
+    for (const { s, p } of list) strokeSprig(sctx, s, p);
+    target.save();
+    target.globalAlpha *= flowerAlpha;
+    target.filter = "blur(0.5px)";
+    target.drawImage(scratch, 0, 0, w, h);
     target.restore();
   }
 
@@ -321,6 +341,9 @@ function botanical(
     paper.width = Math.round(w * dpr);
     paper.height = Math.round(h * dpr);
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scratch.width = paper.width;
+    scratch.height = paper.height;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   /** Finish everything at once (reduced motion). */
@@ -334,7 +357,7 @@ function botanical(
       f.sprigs = SPRIGS_PER_FLOWER;
       for (let k = 0; k < SPRIGS_PER_FLOWER; k++) sprigFrom(f);
     }
-    for (const sp of sprigs) drawSprig(pctx, sp, 1);
+    drawSprigs(pctx, sprigs.map((s) => ({ s, p: 1 })));
     sprigs = [];
     dirty = true;
     paint([]);
@@ -346,7 +369,7 @@ function botanical(
     ctx.globalAlpha = shown;
     ctx.drawImage(paper, 0, 0, w, h);
     for (const a of active) drawFlower(ctx, a.f, a.p);
-    for (const sp of sprigs) drawSprig(ctx, sp, ease(Math.min(1, sp.t / sp.dur)));
+    drawSprigs(ctx, sprigs.map((s) => ({ s, p: ease(Math.min(1, s.t / s.dur)) })));
     ctx.globalAlpha = 1;
   }
 
@@ -433,11 +456,13 @@ function botanical(
       // Sprigs: grow on screen, then settle onto the paper
       if (sprigs.length) {
         const growing: Sprig[] = [];
+        const grown: { s: Sprig; p: number }[] = [];
         for (const sp of sprigs) {
           sp.t += dt;
-          if (sp.t >= sp.dur) drawSprig(pctx, sp, 1);
+          if (sp.t >= sp.dur) grown.push({ s: sp, p: 1 });
           else growing.push(sp);
         }
+        drawSprigs(pctx, grown);
         sprigs = growing;
         dirty = true;
       }
