@@ -306,12 +306,12 @@ export const projects: Project[] = [
       { label: "Read the case study", href: "/projects/bookswap", placement: "card" },
       {
         label: "App Store",
-        href: "https://apps.apple.com/app/book-swaps/id6476162048",
+        href: "https://apps.apple.com/us/app/alexandria-book-swap/id6476162048",
         icon: "appStore",
       },
       {
         label: "Google Play",
-        href: "https://play.google.com/store/apps/details?id=com.harmony.bookswap.android",
+        href: "https://play.google.com/store/apps/details?id=com.harmony.bookswap.android&hl=en",
         icon: "googlePlay",
       },
       {
