@@ -66,8 +66,17 @@ export default async function ProjectDetailsPage({
               <p className="text-meta normal-case">{project.eyebrow}</p>
             )}
             <h1
-              className="mt-3 font-serif text-title-lg text-foreground/90"
+              className="mt-3 flex items-center gap-4 font-serif text-title-lg text-foreground/90"
             >
+              {project.appIcon && (
+                <Image
+                  src={project.appIcon}
+                  alt=""
+                  width={56}
+                  height={56}
+                  className="h-[1.15em] w-[1.15em] shrink-0 rounded-[22%] shadow-[0_8px_20px_-10px_rgba(0,0,0,0.45)]"
+                />
+              )}
               {project.title}
             </h1>
             <p className="mt-4 text-body-lg text-foreground/80">

@@ -84,6 +84,8 @@ export type Project = {
   webScreens?: { src: string; caption: string }[];
   /** Link preview image for the project's details page (Open Graph / Twitter), 1200×627. */
   ogImage?: string;
+  /** App icon shown beside the title on the details page. */
+  appIcon?: string;
   demoVideo?: string;
   statusNote?: string;
   links: ProjectLink[];
@@ -214,7 +216,7 @@ export const projects: Project[] = [
             verdict: "Cheapest, but the core risk stays: a third-party outage still breaks the main flow.",
           },
           {
-            name: "Reuse BookSwap's editions table",
+            name: "Reuse Alexandria's editions table",
             verdict: "The data was already there, but it's another product's production database. Coupling a second app to it puts both at risk.",
           },
           {
@@ -263,20 +265,19 @@ export const projects: Project[] = [
   },
   {
     eyebrow: "INDEPENDENT PRODUCT · CO-FOUNDER · MOBILE LEAD",
-    slug: "bookswap",
-    title: "BookSwap",
+    slug: "alexandria",
+    title: "Alexandria",
     category: "Product & Systems",
     role: "Co-Founder & Lead Engineer",
     layout: "overlap",
-    // The cover is 16:9; the default 16:10 frame cropped its sides and cut the right phone.
     mediaAspect: "16 / 9",
+    appIcon: "/images/alexandria/icon.png",
     media: [
-      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
-      { type: "video", src: "/videos/book-swap.mp4", alt: "Book swap demo" },
-      { type: "image", src: "/images/book-swap-cover.png", alt: "BookSwap home, book detail and offer sent screens" },
+      { type: "image", src: "/images/alexandria/card.webp", alt: "Alexandria on iPhone: book detail, books near you and swap offers screens" },
+      { type: "image", src: "/images/alexandria/poster.webp", alt: "Alexandria: A book for a book. Swap offers on iPhone" },
     ],
     summary: [
-      "A peer-to-peer book exchange app, live on the App Store and Google Play.",
+      "A peer-to-peer book exchange app, live on the App Store and Google Play. Launched as Book Swaps, relaunched as Alexandria with a new name and design.",
       "Co-founded and launched with a backend engineer. I own the mobile architecture, development, releases, and production monitoring, including ISBN scanning against a 28M+ title catalog and swap workflows with integrated real-time chat.",
     ],
     metrics: [
@@ -286,24 +287,17 @@ export const projects: Project[] = [
     ],
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase", "PostgreSQL", "Next.js"],
     tags: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase"],
-    demoVideo: "/videos/book-swap.mp4",
-    ogImage: "/images/bookswap/og.png",
+    ogImage: "/images/alexandria/og.jpg",
     screens: [
-      { src: "/images/bookswap/onboarding.png", caption: "Onboarding — build your infinite library" },
-      { src: "/images/bookswap/home.png", caption: "Home — books near you & most wanted" },
-      { src: "/images/bookswap/book-detail.png", caption: "Book detail — people nearby you can swap with" },
-      { src: "/images/bookswap/owner-profile.png", caption: "Owner profile — library, wishlist & swaps" },
-      { src: "/images/bookswap/discover.png", caption: "Discover — search 28M+ titles" },
-      { src: "/images/bookswap/scanner.png", caption: "Barcode scan — add a book by ISBN" },
-      { src: "/images/bookswap/add-book.png", caption: "Add to your library or wishlist" },
-      { src: "/images/bookswap/swap-proposal.png", caption: "Swap proposal — offer a trade" },
-      { src: "/images/bookswap/offer-sent.png", caption: "Offer sent — a chat opens once it's accepted" },
-      { src: "/images/bookswap/swaps-received.png", caption: "Incoming swaps — accept or decline" },
-      { src: "/images/bookswap/chat.png", caption: "Chat tied to each swap" },
-      { src: "/images/bookswap/profile.png", caption: "Profile — library, wishlist & settings" },
+      { src: "/images/alexandria/welcome.webp", caption: "Welcome — give your books new stories" },
+      { src: "/images/alexandria/home.webp", caption: "Discover — books near you & most wanted" },
+      { src: "/images/alexandria/book.webp", caption: "Book detail — readers nearby you can swap with" },
+      { src: "/images/alexandria/offers.webp", caption: "Swaps — accept or decline offers" },
+      { src: "/images/alexandria/chat.webp", caption: "Chat — agree on a meetup, with safe meetup tips" },
+      { src: "/images/alexandria/library.webp", caption: "Library — add books by barcode, title or ISBN" },
     ],
     links: [
-      { label: "Read the case study", href: "/projects/bookswap", placement: "card" },
+      { label: "Read the case study", href: "/projects/alexandria", placement: "card" },
       {
         label: "App Store",
         href: "https://apps.apple.com/us/app/alexandria-book-swap/id6476162048",
@@ -326,7 +320,7 @@ export const projects: Project[] = [
       headline:
         "A mobile-first marketplace app for physical book exchange — featuring ISBN scanning, state-driven swap workflows, and real-time messaging.",
       overview: [
-        "BookSwap turns read books into new discoveries. Users scan barcodes to build digital shelves, browse a 28M+ title database, and initiate local trade proposals seamlessly.",
+        "Alexandria turns read books into new discoveries. Users scan barcodes to build digital shelves, browse a 28M+ title database, and initiate local trade proposals seamlessly.",
         "I led the product development end-to-end: designing the UX, engineering the React Native cross-platform architecture, integrating dynamic state machines for swap flows, and launching on the App Store.",
       ],
       highlights: [
