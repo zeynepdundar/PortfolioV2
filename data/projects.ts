@@ -129,8 +129,8 @@ export const projects: Project[] = [
       { value: "Portal", label: "Customer Experience" },
       { value: "Enterprise", label: "Operations Platform" },
     ],
-    tech: ["Angular", "Nx", "TypeScript", "Node.js", "PostgreSQL", "Playwright"],
-    tags: ["Angular", "Nx", "TypeScript", "Node.js", "PostgreSQL", "Playwright"],
+    tech: ["Nx", "TypeScript", "Node.js", "PostgreSQL", "Playwright"],
+    tags: ["Nx", "TypeScript", "Node.js", "PostgreSQL", "Playwright"],
     statusNote:
       "Engineered full-stack features for QMS workflows and customer portal capabilities used in real warehouse operations.",
     links: [{ label: "Visit our landing page", href: "https://oraxai.com" }],

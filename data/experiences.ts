@@ -24,7 +24,7 @@ export const experiences: Experience[] = [
     description:
       "Architecting and delivering full-stack enterprise solutions for AI-powered logistics platform workflows. Building Quality Management Systems (QMS) and scalable customer portals using React, TypeScript, and modern frontend design systems.",
     highlights: [
-      "Developed a pharmaceutical QMS with Angular and Node.js, covering document approvals, training, and role-based access.",
+      "Developed a pharmaceutical QMS with Node.js, covering document approvals, training, and role-based access.",
       "Built customer portals for logistics operations, including order creation and inventory tracking.",
       "Took ownership from requirements and interface design through implementation, testing, and deployment.",
     ],
