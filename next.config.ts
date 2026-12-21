@@ -6,8 +6,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    // BookSwap was renamed Alexandria: keep the old case-study address working.
-    return [{ source: "/projects/bookswap", destination: "/projects/alexandria", permanent: true }];
+    // The book-swap case study has moved twice (book-trading-platform → bookswap → alexandria):
+    // keep every old address Google indexed pointing at the current one.
+    return ["/projects/book-trading-platform", "/projects/bookswap"].map((source) => ({
+      source,
+      destination: "/projects/alexandria",
+      permanent: true,
+    }));
   },
 };
 
