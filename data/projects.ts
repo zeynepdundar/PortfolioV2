@@ -266,7 +266,7 @@ export const projects: Project[] = [
   {
     eyebrow: "INDEPENDENT PRODUCT · CO-FOUNDER · MOBILE LEAD",
     slug: "alexandria",
-    title: "Alexandria",
+    title: "Alexandria: Book Swap",
     category: "Product & Systems",
     role: "Co-Founder & Lead Engineer",
     layout: "overlap",
