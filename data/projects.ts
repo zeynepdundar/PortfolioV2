@@ -277,7 +277,7 @@ export const projects: Project[] = [
       { type: "image", src: "/images/alexandria/poster.webp", alt: "Alexandria: A book for a book. Swap offers on iPhone" },
     ],
     summary: [
-      "A peer-to-peer book exchange app, live on the App Store and Google Play. Launched as Book Swaps, relaunched as Alexandria with a new name and design.",
+      "A peer-to-peer book exchange app, live on the App Store and Google Play.",
       "Co-founded and launched with a backend engineer. I own the mobile architecture, development, releases, and production monitoring, including ISBN scanning against a 28M+ title catalog and swap workflows with integrated real-time chat.",
     ],
     metrics: [
@@ -322,6 +322,7 @@ export const projects: Project[] = [
       overview: [
         "Alexandria turns read books into new discoveries. Users scan barcodes to build digital shelves, browse a 28M+ title database, and initiate local trade proposals seamlessly.",
         "I led the product development end-to-end: designing the UX, engineering the React Native cross-platform architecture, integrating dynamic state machines for swap flows, and launching on the App Store.",
+        "We soft-launched the app as Book Swaps, then gave it a new name and design and launched it publicly as Alexandria.",
       ],
       highlights: [
         "High-performance barcode scanning & instant ISBN lookup (28M+ database)",
